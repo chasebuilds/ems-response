@@ -1,0 +1,32 @@
+line,incident,rule,severity,field,text
+2,CAD-260105-0001,ER009,error,dispatched,dispatched time is missing
+390,CAD-260111-0044,ER006,error,on_scene,travel of 0.0 minutes is outside 0.25 to 60
+516,CAD-260114-0006,ER008,error,zone,zone OUT is not in the zones file
+744,CAD-260118-0002,ER010,error,patient_contact,'25:61' is not YYYY-MM-DDTHH:MM:SS
+992,CAD-260122-0031,ER009,error,clear,clear time is missing
+1057,CAD-260123-0034,ER004,error,en_route,en_route is before dispatched
+1301,CAD-260128-0001,ER009,error,en_route,en_route time is missing
+1473,CAD-260130-0050,ER005,warning,at_hospital,at_hospital and later steps carried the previous date; moved one day forward
+1509,CAD-260131-0033,ER011,warning,cancel_reason,cancelled response has no reason
+1591,CAD-260202-0007,ER003,error,on_scene,unit was not cancelled but has no on-scene time
+1651,CAD-260203-0012,ER004,error,clear,clear is before at_hospital
+1689,CAD-260203-0046,ER011,warning,cancel_reason,cancelled response has no reason
+2425,CAD-260216-0036,ER006,error,on_scene,travel of 74.0 minutes is outside 0.25 to 60
+2475,CAD-260217-0030,ER010,error,priority,priority 'urgent' is not one of the policy priorities
+2480,CAD-260217-0034,ER002,error,dispatched,dispatched is before answered
+2609,CAD-260122-0043,ER001,error,incident,incident id CAD-260122-0043 is reused for a different call
+2620,CAD-260219-0055,ER005,warning,en_route,en_route and later steps carried the previous date; moved one day forward
+2800,CAD-260222-0055,ER005,warning,transport,transport and later steps carried the previous date; moved one day forward
+2859,CAD-260224-0001,ER003,error,on_scene,unit was not cancelled but has no on-scene time
+2934,CAD-260225-0010,ER004,error,at_hospital,at_hospital is before transport
+3230,CAD-260302-0030,ER008,error,zone,zone Z9 is not in the zones file
+3245,CAD-260302-0045,ER010,error,mutual_aid,"mutual aid 'maybe' is not blank, given or received"
+3487,CAD-260307-0022,ER007,error,unit,unit M30 is not in the units file
+3593,CAD-260309-0014,ER007,error,unit,unit M12 is not in the units file
+3873,CAD-260314-0004,ER001,error,incident,unit M6 is listed twice for incident CAD-260314-0004
+3991,CAD-260316-0003,ER002,error,answered,answered is before received
+4243,CAD-260320-0023,ER001,error,incident,unit M3 is listed twice for incident CAD-260320-0023
+4395,CAD-260323-0003,ER002,error,answered,answered is before received
+4448,CAD-260323-0051,ER006,error,on_scene,travel of 76.0 minutes is outside 0.25 to 60
+4463,CAD-260324-0012,ER003,error,on_scene,unit was not cancelled but has no on-scene time
+4729,CAD-260328-0047,ER005,warning,at_hospital,at_hospital and later steps carried the previous date; moved one day forward

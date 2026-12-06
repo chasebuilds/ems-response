@@ -1,0 +1,14 @@
+unit,type,station,zone,on_duty,start,end
+M1,ALS,Station 1,U1,00:00-24:00,,
+M2,ALS,Station 1,U1,08:00-20:00,,
+M3,ALS,Station 2,U2,00:00-24:00,,
+M4,BLS,Station 2,U2,00:00-24:00,,
+M5,ALS,Station 3,S1,00:00-24:00,,
+M6,BLS,Station 4,S2,00:00-24:00,,
+M7,ALS,Station 6,R2,00:00-24:00,,2026-02-15
+M7,ALS,Station 3,S1,00:00-24:00,2026-02-16,
+M8,ALS,Station 5,R1,00:00-24:00,,
+M9,BLS,Station 7,R3,00:00-24:00,,
+M10,BLS,Station 4,S2,10:00-22:00,,
+MA1,ALS,Neighbouring agency (fictional),,,,
+MA2,BLS,Neighbouring agency (fictional),,,,

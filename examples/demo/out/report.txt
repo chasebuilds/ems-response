@@ -1,0 +1,111 @@
+ems-response 0.1.0
+All data is synthetic: Synthetic County (fictional). Targets are local policy examples; interval definitions are modeled on common NFPA 1710 / 1221-style intervals, and nothing here claims compliance with any standard.
+
+Policy: Example local response policy; p90 by linear interpolation (R type 7), suppressed under n 10
+Rows 4783, usable 4758, error rows 25, findings 31 (25 error, 6 warning)
+Incidents 4243, analyzed 4070 (2203 emergency, 1867 non-emergency), left out for errors 25, mutual aid given 35, no unit arrived 113
+
+Story: Priority 1 travel in zone R2 (Rural central, rural) rose from a p90 of 17.4 minutes before 2026-02-17 to 25.7 minutes from then on (60 and 57 incidents; median 10.3 to 17.6). Within the travel target: 70.0% then 22.8%. All other zones pooled went from 11.8 to 11. Of the other zones, R1 rose most, from 14.9 to 17.9. The units file shows unit M7 moving from Station 6 (zone R2) to Station 3 (zone S1) on 2026-02-16.
+
+Emergency (2203 incidents), minutes (n / median / p90 / within target)
+interval         n     median  p90   within
+Call answer      2203  0.1     0.2   91.0%
+Call processing  2203  0.9     1.7   54.8%
+Turnout          2203  1       1.7   51.7%
+Travel           2203  6.5     14.3  77.1%
+Total response   2203  9       17    81.4%
+On scene         2203  15.6    25.5  -
+Transport        1758  12.8    27.6  -
+Hospital wall    1758  24.7    47.2  -
+
+Non-emergency (1867 incidents), minutes (n / median / p90 / within target)
+interval         n     median  p90   within
+Call answer      1867  0.1     0.2   90.9%
+Call processing  1867  1.8     3.4   57.2%
+Turnout          1867  1       1.7   94.4%
+Travel           1867  7.7     17.4  96.2%
+Total response   1867  11.2    21.1  98.0%
+On scene         1867  17.1    26.8  -
+Transport        1032  13.1    26.8  -
+Hospital wall    1032  24.2    48.7  -
+
+Total response by priority
+priority  class          n     median  p90   within
+1         emergency      932   8.6     17.2  76.0%
+2         emergency      1271  9.3     16.9  85.4%
+3         non-emergency  1158  11      20.9  97.1%
+4         non-emergency  709   11.5    21.5  99.6%
+
+Total response by zone
+zone  class          n    median  p90   within
+R1    emergency      172  12.6    20.4  85.5%
+R1    non-emergency  147  15.6    24.5  99.3%
+R2    emergency      260  15.6    25.1  66.9%
+R2    non-emergency  226  19.8    33.4  90.7%
+R3    emergency      176  12.3    18.3  90.9%
+R3    non-emergency  154  15.6    23.9  98.7%
+S1    emergency      323  9.5     15.7  76.8%
+S1    non-emergency  252  11.9    17.8  98.8%
+S2    emergency      263  9.1     14.5  79.8%
+S2    non-emergency  223  11.5    18.5  98.2%
+U1    emergency      573  7.2     11.2  83.9%
+U1    non-emergency  488  9.3     13.9  99.0%
+U2    emergency      436  7.1     10.7  85.8%
+U2    non-emergency  377  8.9     13.2  99.7%
+
+Total response by density
+density   class          n     median  p90   within
+urban     emergency      1009  7.1     11.2  84.7%
+urban     non-emergency  865   9.2     13.4  99.3%
+suburban  emergency      586   9.3     15.3  78.2%
+suburban  non-emergency  475   11.7    18    98.5%
+rural     emergency      608   13.3    23.3  79.1%
+rural     non-emergency  527   16.9    29.5  95.4%
+
+Total response by month
+month    class          n    median  p90   within
+2026-01  emergency      688  8.9     15.2  84.6%
+2026-01  non-emergency  620  11.1    19.8  97.9%
+2026-02  emergency      738  8.9     17.2  80.8%
+2026-02  non-emergency  629  11.4    20.9  98.1%
+2026-03  emergency      777  9       18.3  79.3%
+2026-03  non-emergency  618  11.1    22.7  98.1%
+
+Unit hour utilization (flag above 0.4)
+unit  type  responses  duty h  busy h  uhu    flagged hours
+M1    ALS   845        2016    653.7   0.324  10 11 13 14 15 16 17 18 19
+M2    ALS   306        1008    232.4   0.231  -
+M3    ALS   795        2016    605.9   0.301  09 13 16
+M4    BLS   367        2016    279.4   0.139  -
+M5    ALS   541        2016    475.8   0.236  13
+M6    BLS   618        2016    608.3   0.302  13 14 15 16 18
+M7    ALS   348        2016    325.5   0.161  -
+M8    ALS   346        2016    369     0.183  -
+M9    BLS   317        2016    332     0.165  -
+M10   BLS   224        1008    186.7   0.185  -
+
+Mutual aid by zone (incidents in zone, received, given)
+zone  incidents  received  given  net
+R1    319        9         12     3
+R2    486        6         3      -3
+R3    330        10        9      -1
+S1    575        0         2      2
+S2    486        3         9      6
+U1    1061       12        0      -12
+U2    813        7         0      -7
+
+Cancelled responses 227 (227 before arrival), 14.3 committed hours; incidents with no arrival 113; re-dispatched incidents 108
+
+Findings by rule
+rule   severity  count  title
+ER001  error     3      Duplicate incident id
+ER002  error     3      Call-taking timestamps out of order
+ER003  error     3      Missing on-scene time
+ER004  error     3      Negative unit interval
+ER005  warning   4      Midnight crossing corrected
+ER006  error     3      Implausible travel time
+ER007  error     2      Unknown unit
+ER008  error     2      Unknown zone
+ER009  error     3      Missing required timestamp
+ER010  error     3      Unreadable value
+ER011  warning   2      Cancelled without a reason

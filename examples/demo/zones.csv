@@ -1,0 +1,8 @@
+zone,name,density
+U1,Urban core,urban
+U2,Urban east,urban
+S1,Suburban north,suburban
+S2,Suburban south,suburban
+R1,Rural east,rural
+R2,Rural central,rural
+R3,Rural south,rural

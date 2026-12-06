@@ -1,0 +1,7154 @@
+{
+  "tool": "ems-response",
+  "version": "0.1.0",
+  "note": "All data is synthetic: Synthetic County (fictional). Targets are local policy examples; interval definitions are modeled on common NFPA 1710 / 1221-style intervals, and nothing here claims compliance with any standard.",
+  "policy": "Example local response policy",
+  "percentile": 90.0,
+  "min_n": 10,
+  "emergency_priorities": [
+    1,
+    2
+  ],
+  "totals": {
+    "rows": 4783,
+    "usable_rows": 4758,
+    "error_rows": 25,
+    "warning_only_rows": 6,
+    "flagged_rows": 31,
+    "issues": 31,
+    "errors": 25,
+    "warnings": 6,
+    "cancelled_rows": 227,
+    "incidents": 4243,
+    "analyzed": 4070,
+    "error_incidents": 25,
+    "clean_rows_left_out": 3,
+    "given_incidents": 35,
+    "no_arrival_incidents": 113,
+    "multi_unit": 524,
+    "emergency": 2203,
+    "non_emergency": 1867,
+    "flagged_units": 0,
+    "first_day": "2026-01-05",
+    "last_day": "2026-03-29"
+  },
+  "rules": {
+    "ER001": {
+      "severity": "error",
+      "title": "Duplicate incident id",
+      "count": 3
+    },
+    "ER002": {
+      "severity": "error",
+      "title": "Call-taking timestamps out of order",
+      "count": 3
+    },
+    "ER003": {
+      "severity": "error",
+      "title": "Missing on-scene time",
+      "count": 3
+    },
+    "ER004": {
+      "severity": "error",
+      "title": "Negative unit interval",
+      "count": 3
+    },
+    "ER005": {
+      "severity": "warning",
+      "title": "Midnight crossing corrected",
+      "count": 4
+    },
+    "ER006": {
+      "severity": "error",
+      "title": "Implausible travel time",
+      "count": 3
+    },
+    "ER007": {
+      "severity": "error",
+      "title": "Unknown unit",
+      "count": 2
+    },
+    "ER008": {
+      "severity": "error",
+      "title": "Unknown zone",
+      "count": 2
+    },
+    "ER009": {
+      "severity": "error",
+      "title": "Missing required timestamp",
+      "count": 3
+    },
+    "ER010": {
+      "severity": "error",
+      "title": "Unreadable value",
+      "count": 3
+    },
+    "ER011": {
+      "severity": "warning",
+      "title": "Cancelled without a reason",
+      "count": 2
+    }
+  },
+  "headline": {
+    "emergency": {
+      "n": 2203,
+      "call_answer": {
+        "n": 2203,
+        "median": 0.1,
+        "p": 0.2,
+        "target_n": 2203,
+        "within": 2005,
+        "pct": 91.0
+      },
+      "call_processing": {
+        "n": 2203,
+        "median": 0.9,
+        "p": 1.7,
+        "target_n": 2203,
+        "within": 1207,
+        "pct": 54.8
+      },
+      "turnout": {
+        "n": 2203,
+        "median": 1.0,
+        "p": 1.7,
+        "target_n": 2203,
+        "within": 1138,
+        "pct": 51.7
+      },
+      "travel": {
+        "n": 2203,
+        "median": 6.5,
+        "p": 14.3,
+        "target_n": 2203,
+        "within": 1698,
+        "pct": 77.1
+      },
+      "total_response": {
+        "n": 2203,
+        "median": 9.0,
+        "p": 17.0,
+        "target_n": 2203,
+        "within": 1794,
+        "pct": 81.4
+      },
+      "on_scene": {
+        "n": 2203,
+        "median": 15.6,
+        "p": 25.5
+      },
+      "transport": {
+        "n": 1758,
+        "median": 12.8,
+        "p": 27.6
+      },
+      "hospital_wall": {
+        "n": 1758,
+        "median": 24.7,
+        "p": 47.2
+      }
+    },
+    "non-emergency": {
+      "n": 1867,
+      "call_answer": {
+        "n": 1867,
+        "median": 0.1,
+        "p": 0.2,
+        "target_n": 1867,
+        "within": 1698,
+        "pct": 90.9
+      },
+      "call_processing": {
+        "n": 1867,
+        "median": 1.8,
+        "p": 3.4,
+        "target_n": 1867,
+        "within": 1068,
+        "pct": 57.2
+      },
+      "turnout": {
+        "n": 1867,
+        "median": 1.0,
+        "p": 1.7,
+        "target_n": 1867,
+        "within": 1763,
+        "pct": 94.4
+      },
+      "travel": {
+        "n": 1867,
+        "median": 7.7,
+        "p": 17.4,
+        "target_n": 1867,
+        "within": 1796,
+        "pct": 96.2
+      },
+      "total_response": {
+        "n": 1867,
+        "median": 11.2,
+        "p": 21.1,
+        "target_n": 1867,
+        "within": 1830,
+        "pct": 98.0
+      },
+      "on_scene": {
+        "n": 1867,
+        "median": 17.1,
+        "p": 26.8
+      },
+      "transport": {
+        "n": 1032,
+        "median": 13.1,
+        "p": 26.8
+      },
+      "hospital_wall": {
+        "n": 1032,
+        "median": 24.2,
+        "p": 48.7
+      }
+    }
+  },
+  "breakdowns": {
+    "priority": [
+      {
+        "key": "1",
+        "class": "emergency",
+        "n": 932,
+        "call_answer": {
+          "n": 932,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 932,
+          "within": 861,
+          "pct": 92.4
+        },
+        "call_processing": {
+          "n": 932,
+          "median": 0.8,
+          "p": 1.5,
+          "target_n": 932,
+          "within": 626,
+          "pct": 67.2
+        },
+        "turnout": {
+          "n": 932,
+          "median": 1.0,
+          "p": 1.8,
+          "target_n": 932,
+          "within": 479,
+          "pct": 51.4
+        },
+        "travel": {
+          "n": 932,
+          "median": 6.3,
+          "p": 14.6,
+          "target_n": 932,
+          "within": 659,
+          "pct": 70.7
+        },
+        "total_response": {
+          "n": 932,
+          "median": 8.6,
+          "p": 17.2,
+          "target_n": 932,
+          "within": 708,
+          "pct": 76.0
+        },
+        "on_scene": {
+          "n": 932,
+          "median": 14.2,
+          "p": 22.6
+        },
+        "transport": {
+          "n": 790,
+          "median": 13.2,
+          "p": 28.0
+        },
+        "hospital_wall": {
+          "n": 790,
+          "median": 24.3,
+          "p": 46.3
+        }
+      },
+      {
+        "key": "2",
+        "class": "emergency",
+        "n": 1271,
+        "call_answer": {
+          "n": 1271,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 1271,
+          "within": 1144,
+          "pct": 90.0
+        },
+        "call_processing": {
+          "n": 1271,
+          "median": 1.1,
+          "p": 1.9,
+          "target_n": 1271,
+          "within": 581,
+          "pct": 45.7
+        },
+        "turnout": {
+          "n": 1271,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 1271,
+          "within": 659,
+          "pct": 51.8
+        },
+        "travel": {
+          "n": 1271,
+          "median": 6.7,
+          "p": 13.9,
+          "target_n": 1271,
+          "within": 1039,
+          "pct": 81.7
+        },
+        "total_response": {
+          "n": 1271,
+          "median": 9.3,
+          "p": 16.9,
+          "target_n": 1271,
+          "within": 1086,
+          "pct": 85.4
+        },
+        "on_scene": {
+          "n": 1271,
+          "median": 16.9,
+          "p": 26.8
+        },
+        "transport": {
+          "n": 968,
+          "median": 12.3,
+          "p": 26.9
+        },
+        "hospital_wall": {
+          "n": 968,
+          "median": 25.2,
+          "p": 47.8
+        }
+      },
+      {
+        "key": "3",
+        "class": "non-emergency",
+        "n": 1158,
+        "call_answer": {
+          "n": 1158,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 1158,
+          "within": 1052,
+          "pct": 90.8
+        },
+        "call_processing": {
+          "n": 1158,
+          "median": 1.6,
+          "p": 2.9,
+          "target_n": 1158,
+          "within": 802,
+          "pct": 69.3
+        },
+        "turnout": {
+          "n": 1158,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 1158,
+          "within": 1105,
+          "pct": 95.4
+        },
+        "travel": {
+          "n": 1158,
+          "median": 7.8,
+          "p": 17.5,
+          "target_n": 1158,
+          "within": 1098,
+          "pct": 94.8
+        },
+        "total_response": {
+          "n": 1158,
+          "median": 11.0,
+          "p": 20.9,
+          "target_n": 1158,
+          "within": 1124,
+          "pct": 97.1
+        },
+        "on_scene": {
+          "n": 1158,
+          "median": 17.1,
+          "p": 26.9
+        },
+        "transport": {
+          "n": 710,
+          "median": 13.2,
+          "p": 28.2
+        },
+        "hospital_wall": {
+          "n": 710,
+          "median": 24.1,
+          "p": 48.5
+        }
+      },
+      {
+        "key": "4",
+        "class": "non-emergency",
+        "n": 709,
+        "call_answer": {
+          "n": 709,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 709,
+          "within": 646,
+          "pct": 91.1
+        },
+        "call_processing": {
+          "n": 709,
+          "median": 2.3,
+          "p": 4.0,
+          "target_n": 709,
+          "within": 266,
+          "pct": 37.5
+        },
+        "turnout": {
+          "n": 709,
+          "median": 1.0,
+          "p": 1.9,
+          "target_n": 709,
+          "within": 658,
+          "pct": 92.8
+        },
+        "travel": {
+          "n": 709,
+          "median": 7.5,
+          "p": 17.0,
+          "target_n": 709,
+          "within": 698,
+          "pct": 98.4
+        },
+        "total_response": {
+          "n": 709,
+          "median": 11.5,
+          "p": 21.5,
+          "target_n": 709,
+          "within": 706,
+          "pct": 99.6
+        },
+        "on_scene": {
+          "n": 709,
+          "median": 17.0,
+          "p": 26.6
+        },
+        "transport": {
+          "n": 322,
+          "median": 12.6,
+          "p": 24.8
+        },
+        "hospital_wall": {
+          "n": 322,
+          "median": 24.8,
+          "p": 48.9
+        }
+      }
+    ],
+    "zone": [
+      {
+        "key": "R1",
+        "class": "emergency",
+        "n": 172,
+        "call_answer": {
+          "n": 172,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 172,
+          "within": 149,
+          "pct": 86.6
+        },
+        "call_processing": {
+          "n": 172,
+          "median": 1.0,
+          "p": 1.9,
+          "target_n": 172,
+          "within": 89,
+          "pct": 51.7
+        },
+        "turnout": {
+          "n": 172,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 172,
+          "within": 84,
+          "pct": 48.8
+        },
+        "travel": {
+          "n": 172,
+          "median": 10.1,
+          "p": 18.0,
+          "target_n": 172,
+          "within": 144,
+          "pct": 83.7
+        },
+        "total_response": {
+          "n": 172,
+          "median": 12.6,
+          "p": 20.4,
+          "target_n": 172,
+          "within": 147,
+          "pct": 85.5
+        },
+        "on_scene": {
+          "n": 172,
+          "median": 15.9,
+          "p": 24.8
+        },
+        "transport": {
+          "n": 141,
+          "median": 24.3,
+          "p": 35.2
+        },
+        "hospital_wall": {
+          "n": 141,
+          "median": 24.8,
+          "p": 48.6
+        }
+      },
+      {
+        "key": "R1",
+        "class": "non-emergency",
+        "n": 147,
+        "call_answer": {
+          "n": 147,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 147,
+          "within": 139,
+          "pct": 94.6
+        },
+        "call_processing": {
+          "n": 147,
+          "median": 1.8,
+          "p": 3.5,
+          "target_n": 147,
+          "within": 87,
+          "pct": 59.2
+        },
+        "turnout": {
+          "n": 147,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 147,
+          "within": 141,
+          "pct": 95.9
+        },
+        "travel": {
+          "n": 147,
+          "median": 12.3,
+          "p": 20.3,
+          "target_n": 147,
+          "within": 144,
+          "pct": 98.0
+        },
+        "total_response": {
+          "n": 147,
+          "median": 15.6,
+          "p": 24.5,
+          "target_n": 147,
+          "within": 146,
+          "pct": 99.3
+        },
+        "on_scene": {
+          "n": 147,
+          "median": 16.7,
+          "p": 26.3
+        },
+        "transport": {
+          "n": 88,
+          "median": 24.7,
+          "p": 36.2
+        },
+        "hospital_wall": {
+          "n": 88,
+          "median": 24.1,
+          "p": 51.2
+        }
+      },
+      {
+        "key": "R2",
+        "class": "emergency",
+        "n": 260,
+        "call_answer": {
+          "n": 260,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 260,
+          "within": 229,
+          "pct": 88.1
+        },
+        "call_processing": {
+          "n": 260,
+          "median": 0.9,
+          "p": 1.8,
+          "target_n": 260,
+          "within": 151,
+          "pct": 58.1
+        },
+        "turnout": {
+          "n": 260,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 260,
+          "within": 129,
+          "pct": 49.6
+        },
+        "travel": {
+          "n": 260,
+          "median": 13.2,
+          "p": 23.0,
+          "target_n": 260,
+          "within": 153,
+          "pct": 58.8
+        },
+        "total_response": {
+          "n": 260,
+          "median": 15.6,
+          "p": 25.1,
+          "target_n": 260,
+          "within": 174,
+          "pct": 66.9
+        },
+        "on_scene": {
+          "n": 260,
+          "median": 15.6,
+          "p": 25.6
+        },
+        "transport": {
+          "n": 214,
+          "median": 23.9,
+          "p": 35.6
+        },
+        "hospital_wall": {
+          "n": 214,
+          "median": 24.8,
+          "p": 46.6
+        }
+      },
+      {
+        "key": "R2",
+        "class": "non-emergency",
+        "n": 226,
+        "call_answer": {
+          "n": 226,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 226,
+          "within": 206,
+          "pct": 91.2
+        },
+        "call_processing": {
+          "n": 226,
+          "median": 1.9,
+          "p": 3.5,
+          "target_n": 226,
+          "within": 121,
+          "pct": 53.5
+        },
+        "turnout": {
+          "n": 226,
+          "median": 1.0,
+          "p": 1.9,
+          "target_n": 226,
+          "within": 208,
+          "pct": 92.0
+        },
+        "travel": {
+          "n": 226,
+          "median": 16.4,
+          "p": 28.8,
+          "target_n": 226,
+          "within": 191,
+          "pct": 84.5
+        },
+        "total_response": {
+          "n": 226,
+          "median": 19.8,
+          "p": 33.4,
+          "target_n": 226,
+          "within": 205,
+          "pct": 90.7
+        },
+        "on_scene": {
+          "n": 226,
+          "median": 17.2,
+          "p": 27.7
+        },
+        "transport": {
+          "n": 126,
+          "median": 23.7,
+          "p": 35.1
+        },
+        "hospital_wall": {
+          "n": 126,
+          "median": 23.3,
+          "p": 41.0
+        }
+      },
+      {
+        "key": "R3",
+        "class": "emergency",
+        "n": 176,
+        "call_answer": {
+          "n": 176,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 176,
+          "within": 157,
+          "pct": 89.2
+        },
+        "call_processing": {
+          "n": 176,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 176,
+          "within": 87,
+          "pct": 49.4
+        },
+        "turnout": {
+          "n": 176,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 176,
+          "within": 108,
+          "pct": 61.4
+        },
+        "travel": {
+          "n": 176,
+          "median": 10.1,
+          "p": 16.4,
+          "target_n": 176,
+          "within": 152,
+          "pct": 86.4
+        },
+        "total_response": {
+          "n": 176,
+          "median": 12.3,
+          "p": 18.3,
+          "target_n": 176,
+          "within": 160,
+          "pct": 90.9
+        },
+        "on_scene": {
+          "n": 176,
+          "median": 16.6,
+          "p": 25.1
+        },
+        "transport": {
+          "n": 145,
+          "median": 24.2,
+          "p": 35.3
+        },
+        "hospital_wall": {
+          "n": 145,
+          "median": 24.2,
+          "p": 45.0
+        }
+      },
+      {
+        "key": "R3",
+        "class": "non-emergency",
+        "n": 154,
+        "call_answer": {
+          "n": 154,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 154,
+          "within": 136,
+          "pct": 88.3
+        },
+        "call_processing": {
+          "n": 154,
+          "median": 1.9,
+          "p": 3.3,
+          "target_n": 154,
+          "within": 79,
+          "pct": 51.3
+        },
+        "turnout": {
+          "n": 154,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 154,
+          "within": 149,
+          "pct": 96.8
+        },
+        "travel": {
+          "n": 154,
+          "median": 11.9,
+          "p": 20.5,
+          "target_n": 154,
+          "within": 148,
+          "pct": 96.1
+        },
+        "total_response": {
+          "n": 154,
+          "median": 15.6,
+          "p": 23.9,
+          "target_n": 154,
+          "within": 152,
+          "pct": 98.7
+        },
+        "on_scene": {
+          "n": 154,
+          "median": 17.4,
+          "p": 28.4
+        },
+        "transport": {
+          "n": 76,
+          "median": 23.6,
+          "p": 32.6
+        },
+        "hospital_wall": {
+          "n": 76,
+          "median": 25.9,
+          "p": 53.0
+        }
+      },
+      {
+        "key": "S1",
+        "class": "emergency",
+        "n": 323,
+        "call_answer": {
+          "n": 323,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 323,
+          "within": 298,
+          "pct": 92.3
+        },
+        "call_processing": {
+          "n": 323,
+          "median": 0.9,
+          "p": 1.8,
+          "target_n": 323,
+          "within": 172,
+          "pct": 53.3
+        },
+        "turnout": {
+          "n": 323,
+          "median": 1.0,
+          "p": 1.8,
+          "target_n": 323,
+          "within": 166,
+          "pct": 51.4
+        },
+        "travel": {
+          "n": 323,
+          "median": 7.0,
+          "p": 12.9,
+          "target_n": 323,
+          "within": 222,
+          "pct": 68.7
+        },
+        "total_response": {
+          "n": 323,
+          "median": 9.5,
+          "p": 15.7,
+          "target_n": 323,
+          "within": 248,
+          "pct": 76.8
+        },
+        "on_scene": {
+          "n": 323,
+          "median": 16.1,
+          "p": 25.9
+        },
+        "transport": {
+          "n": 250,
+          "median": 14.0,
+          "p": 21.0
+        },
+        "hospital_wall": {
+          "n": 250,
+          "median": 24.3,
+          "p": 47.7
+        }
+      },
+      {
+        "key": "S1",
+        "class": "non-emergency",
+        "n": 252,
+        "call_answer": {
+          "n": 252,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 252,
+          "within": 229,
+          "pct": 90.9
+        },
+        "call_processing": {
+          "n": 252,
+          "median": 1.9,
+          "p": 3.4,
+          "target_n": 252,
+          "within": 141,
+          "pct": 56.0
+        },
+        "turnout": {
+          "n": 252,
+          "median": 1.0,
+          "p": 1.9,
+          "target_n": 252,
+          "within": 237,
+          "pct": 94.0
+        },
+        "travel": {
+          "n": 252,
+          "median": 8.4,
+          "p": 14.8,
+          "target_n": 252,
+          "within": 244,
+          "pct": 96.8
+        },
+        "total_response": {
+          "n": 252,
+          "median": 11.9,
+          "p": 17.8,
+          "target_n": 252,
+          "within": 249,
+          "pct": 98.8
+        },
+        "on_scene": {
+          "n": 252,
+          "median": 17.3,
+          "p": 29.5
+        },
+        "transport": {
+          "n": 138,
+          "median": 14.0,
+          "p": 20.2
+        },
+        "hospital_wall": {
+          "n": 138,
+          "median": 24.2,
+          "p": 47.7
+        }
+      },
+      {
+        "key": "S2",
+        "class": "emergency",
+        "n": 263,
+        "call_answer": {
+          "n": 263,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 263,
+          "within": 243,
+          "pct": 92.4
+        },
+        "call_processing": {
+          "n": 263,
+          "median": 0.9,
+          "p": 1.6,
+          "target_n": 263,
+          "within": 158,
+          "pct": 60.1
+        },
+        "turnout": {
+          "n": 263,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 263,
+          "within": 138,
+          "pct": 52.5
+        },
+        "travel": {
+          "n": 263,
+          "median": 6.9,
+          "p": 12.1,
+          "target_n": 263,
+          "within": 193,
+          "pct": 73.4
+        },
+        "total_response": {
+          "n": 263,
+          "median": 9.1,
+          "p": 14.5,
+          "target_n": 263,
+          "within": 210,
+          "pct": 79.8
+        },
+        "on_scene": {
+          "n": 263,
+          "median": 15.8,
+          "p": 24.2
+        },
+        "transport": {
+          "n": 218,
+          "median": 14.1,
+          "p": 20.9
+        },
+        "hospital_wall": {
+          "n": 218,
+          "median": 23.7,
+          "p": 46.6
+        }
+      },
+      {
+        "key": "S2",
+        "class": "non-emergency",
+        "n": 223,
+        "call_answer": {
+          "n": 223,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 223,
+          "within": 207,
+          "pct": 92.8
+        },
+        "call_processing": {
+          "n": 223,
+          "median": 1.9,
+          "p": 3.3,
+          "target_n": 223,
+          "within": 123,
+          "pct": 55.2
+        },
+        "turnout": {
+          "n": 223,
+          "median": 1.0,
+          "p": 1.6,
+          "target_n": 223,
+          "within": 212,
+          "pct": 95.1
+        },
+        "travel": {
+          "n": 223,
+          "median": 8.3,
+          "p": 14.4,
+          "target_n": 223,
+          "within": 215,
+          "pct": 96.4
+        },
+        "total_response": {
+          "n": 223,
+          "median": 11.5,
+          "p": 18.5,
+          "target_n": 223,
+          "within": 219,
+          "pct": 98.2
+        },
+        "on_scene": {
+          "n": 223,
+          "median": 17.7,
+          "p": 26.3
+        },
+        "transport": {
+          "n": 126,
+          "median": 14.9,
+          "p": 19.4
+        },
+        "hospital_wall": {
+          "n": 126,
+          "median": 22.3,
+          "p": 49.8
+        }
+      },
+      {
+        "key": "U1",
+        "class": "emergency",
+        "n": 573,
+        "call_answer": {
+          "n": 573,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 573,
+          "within": 530,
+          "pct": 92.5
+        },
+        "call_processing": {
+          "n": 573,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 573,
+          "within": 312,
+          "pct": 54.5
+        },
+        "turnout": {
+          "n": 573,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 573,
+          "within": 300,
+          "pct": 52.4
+        },
+        "travel": {
+          "n": 573,
+          "median": 4.8,
+          "p": 8.3,
+          "target_n": 573,
+          "within": 475,
+          "pct": 82.9
+        },
+        "total_response": {
+          "n": 573,
+          "median": 7.2,
+          "p": 11.2,
+          "target_n": 573,
+          "within": 481,
+          "pct": 83.9
+        },
+        "on_scene": {
+          "n": 573,
+          "median": 15.6,
+          "p": 25.9
+        },
+        "transport": {
+          "n": 444,
+          "median": 8.8,
+          "p": 13.2
+        },
+        "hospital_wall": {
+          "n": 444,
+          "median": 24.8,
+          "p": 46.5
+        }
+      },
+      {
+        "key": "U1",
+        "class": "non-emergency",
+        "n": 488,
+        "call_answer": {
+          "n": 488,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 488,
+          "within": 443,
+          "pct": 90.8
+        },
+        "call_processing": {
+          "n": 488,
+          "median": 1.8,
+          "p": 3.5,
+          "target_n": 488,
+          "within": 281,
+          "pct": 57.6
+        },
+        "turnout": {
+          "n": 488,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 488,
+          "within": 460,
+          "pct": 94.3
+        },
+        "travel": {
+          "n": 488,
+          "median": 5.9,
+          "p": 9.9,
+          "target_n": 488,
+          "within": 478,
+          "pct": 98.0
+        },
+        "total_response": {
+          "n": 488,
+          "median": 9.3,
+          "p": 13.9,
+          "target_n": 488,
+          "within": 483,
+          "pct": 99.0
+        },
+        "on_scene": {
+          "n": 488,
+          "median": 17.1,
+          "p": 26.6
+        },
+        "transport": {
+          "n": 263,
+          "median": 9.1,
+          "p": 13.7
+        },
+        "hospital_wall": {
+          "n": 263,
+          "median": 24.6,
+          "p": 48.8
+        }
+      },
+      {
+        "key": "U2",
+        "class": "emergency",
+        "n": 436,
+        "call_answer": {
+          "n": 436,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 436,
+          "within": 399,
+          "pct": 91.5
+        },
+        "call_processing": {
+          "n": 436,
+          "median": 0.9,
+          "p": 1.8,
+          "target_n": 436,
+          "within": 238,
+          "pct": 54.6
+        },
+        "turnout": {
+          "n": 436,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 436,
+          "within": 213,
+          "pct": 48.9
+        },
+        "travel": {
+          "n": 436,
+          "median": 4.6,
+          "p": 8.2,
+          "target_n": 436,
+          "within": 359,
+          "pct": 82.3
+        },
+        "total_response": {
+          "n": 436,
+          "median": 7.1,
+          "p": 10.7,
+          "target_n": 436,
+          "within": 374,
+          "pct": 85.8
+        },
+        "on_scene": {
+          "n": 436,
+          "median": 14.8,
+          "p": 24.6
+        },
+        "transport": {
+          "n": 346,
+          "median": 9.0,
+          "p": 13.3
+        },
+        "hospital_wall": {
+          "n": 346,
+          "median": 25.5,
+          "p": 47.1
+        }
+      },
+      {
+        "key": "U2",
+        "class": "non-emergency",
+        "n": 377,
+        "call_answer": {
+          "n": 377,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 377,
+          "within": 338,
+          "pct": 89.7
+        },
+        "call_processing": {
+          "n": 377,
+          "median": 1.8,
+          "p": 3.1,
+          "target_n": 377,
+          "within": 236,
+          "pct": 62.6
+        },
+        "turnout": {
+          "n": 377,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 377,
+          "within": 356,
+          "pct": 94.4
+        },
+        "travel": {
+          "n": 377,
+          "median": 5.7,
+          "p": 9.4,
+          "target_n": 377,
+          "within": 376,
+          "pct": 99.7
+        },
+        "total_response": {
+          "n": 377,
+          "median": 8.9,
+          "p": 13.2,
+          "target_n": 377,
+          "within": 376,
+          "pct": 99.7
+        },
+        "on_scene": {
+          "n": 377,
+          "median": 16.8,
+          "p": 25.7
+        },
+        "transport": {
+          "n": 215,
+          "median": 9.2,
+          "p": 13.6
+        },
+        "hospital_wall": {
+          "n": 215,
+          "median": 25.1,
+          "p": 48.1
+        }
+      }
+    ],
+    "density": [
+      {
+        "key": "urban",
+        "class": "emergency",
+        "n": 1009,
+        "call_answer": {
+          "n": 1009,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 1009,
+          "within": 929,
+          "pct": 92.1
+        },
+        "call_processing": {
+          "n": 1009,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 1009,
+          "within": 550,
+          "pct": 54.5
+        },
+        "turnout": {
+          "n": 1009,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 1009,
+          "within": 513,
+          "pct": 50.8
+        },
+        "travel": {
+          "n": 1009,
+          "median": 4.7,
+          "p": 8.2,
+          "target_n": 1009,
+          "within": 834,
+          "pct": 82.7
+        },
+        "total_response": {
+          "n": 1009,
+          "median": 7.1,
+          "p": 11.2,
+          "target_n": 1009,
+          "within": 855,
+          "pct": 84.7
+        },
+        "on_scene": {
+          "n": 1009,
+          "median": 15.2,
+          "p": 25.5
+        },
+        "transport": {
+          "n": 790,
+          "median": 8.8,
+          "p": 13.2
+        },
+        "hospital_wall": {
+          "n": 790,
+          "median": 25.2,
+          "p": 46.6
+        }
+      },
+      {
+        "key": "urban",
+        "class": "non-emergency",
+        "n": 865,
+        "call_answer": {
+          "n": 865,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 865,
+          "within": 781,
+          "pct": 90.3
+        },
+        "call_processing": {
+          "n": 865,
+          "median": 1.8,
+          "p": 3.3,
+          "target_n": 865,
+          "within": 517,
+          "pct": 59.8
+        },
+        "turnout": {
+          "n": 865,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 865,
+          "within": 816,
+          "pct": 94.3
+        },
+        "travel": {
+          "n": 865,
+          "median": 5.8,
+          "p": 9.6,
+          "target_n": 865,
+          "within": 854,
+          "pct": 98.7
+        },
+        "total_response": {
+          "n": 865,
+          "median": 9.2,
+          "p": 13.4,
+          "target_n": 865,
+          "within": 859,
+          "pct": 99.3
+        },
+        "on_scene": {
+          "n": 865,
+          "median": 17.0,
+          "p": 26.5
+        },
+        "transport": {
+          "n": 478,
+          "median": 9.1,
+          "p": 13.6
+        },
+        "hospital_wall": {
+          "n": 478,
+          "median": 24.9,
+          "p": 48.5
+        }
+      },
+      {
+        "key": "suburban",
+        "class": "emergency",
+        "n": 586,
+        "call_answer": {
+          "n": 586,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 586,
+          "within": 541,
+          "pct": 92.3
+        },
+        "call_processing": {
+          "n": 586,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 586,
+          "within": 330,
+          "pct": 56.3
+        },
+        "turnout": {
+          "n": 586,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 586,
+          "within": 304,
+          "pct": 51.9
+        },
+        "travel": {
+          "n": 586,
+          "median": 6.9,
+          "p": 12.4,
+          "target_n": 586,
+          "within": 415,
+          "pct": 70.8
+        },
+        "total_response": {
+          "n": 586,
+          "median": 9.3,
+          "p": 15.3,
+          "target_n": 586,
+          "within": 458,
+          "pct": 78.2
+        },
+        "on_scene": {
+          "n": 586,
+          "median": 16.0,
+          "p": 25.5
+        },
+        "transport": {
+          "n": 468,
+          "median": 14.1,
+          "p": 21.0
+        },
+        "hospital_wall": {
+          "n": 468,
+          "median": 24.1,
+          "p": 47.7
+        }
+      },
+      {
+        "key": "suburban",
+        "class": "non-emergency",
+        "n": 475,
+        "call_answer": {
+          "n": 475,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 475,
+          "within": 436,
+          "pct": 91.8
+        },
+        "call_processing": {
+          "n": 475,
+          "median": 1.9,
+          "p": 3.4,
+          "target_n": 475,
+          "within": 264,
+          "pct": 55.6
+        },
+        "turnout": {
+          "n": 475,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 475,
+          "within": 449,
+          "pct": 94.5
+        },
+        "travel": {
+          "n": 475,
+          "median": 8.4,
+          "p": 14.7,
+          "target_n": 475,
+          "within": 459,
+          "pct": 96.6
+        },
+        "total_response": {
+          "n": 475,
+          "median": 11.7,
+          "p": 18.0,
+          "target_n": 475,
+          "within": 468,
+          "pct": 98.5
+        },
+        "on_scene": {
+          "n": 475,
+          "median": 17.5,
+          "p": 27.3
+        },
+        "transport": {
+          "n": 264,
+          "median": 14.7,
+          "p": 19.9
+        },
+        "hospital_wall": {
+          "n": 264,
+          "median": 23.4,
+          "p": 48.7
+        }
+      },
+      {
+        "key": "rural",
+        "class": "emergency",
+        "n": 608,
+        "call_answer": {
+          "n": 608,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 608,
+          "within": 535,
+          "pct": 88.0
+        },
+        "call_processing": {
+          "n": 608,
+          "median": 1.0,
+          "p": 1.8,
+          "target_n": 608,
+          "within": 327,
+          "pct": 53.8
+        },
+        "turnout": {
+          "n": 608,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 608,
+          "within": 321,
+          "pct": 52.8
+        },
+        "travel": {
+          "n": 608,
+          "median": 10.9,
+          "p": 20.4,
+          "target_n": 608,
+          "within": 449,
+          "pct": 73.8
+        },
+        "total_response": {
+          "n": 608,
+          "median": 13.3,
+          "p": 23.3,
+          "target_n": 608,
+          "within": 481,
+          "pct": 79.1
+        },
+        "on_scene": {
+          "n": 608,
+          "median": 16.0,
+          "p": 25.2
+        },
+        "transport": {
+          "n": 500,
+          "median": 24.1,
+          "p": 35.4
+        },
+        "hospital_wall": {
+          "n": 500,
+          "median": 24.5,
+          "p": 47.2
+        }
+      },
+      {
+        "key": "rural",
+        "class": "non-emergency",
+        "n": 527,
+        "call_answer": {
+          "n": 527,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 527,
+          "within": 481,
+          "pct": 91.3
+        },
+        "call_processing": {
+          "n": 527,
+          "median": 1.9,
+          "p": 3.5,
+          "target_n": 527,
+          "within": 287,
+          "pct": 54.5
+        },
+        "turnout": {
+          "n": 527,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 527,
+          "within": 498,
+          "pct": 94.5
+        },
+        "travel": {
+          "n": 527,
+          "median": 13.5,
+          "p": 25.4,
+          "target_n": 527,
+          "within": 483,
+          "pct": 91.7
+        },
+        "total_response": {
+          "n": 527,
+          "median": 16.9,
+          "p": 29.5,
+          "target_n": 527,
+          "within": 503,
+          "pct": 95.4
+        },
+        "on_scene": {
+          "n": 527,
+          "median": 17.1,
+          "p": 27.2
+        },
+        "transport": {
+          "n": 290,
+          "median": 23.9,
+          "p": 34.9
+        },
+        "hospital_wall": {
+          "n": 290,
+          "median": 24.3,
+          "p": 48.5
+        }
+      }
+    ],
+    "hour": [
+      {
+        "key": "00",
+        "class": "emergency",
+        "n": 45,
+        "call_answer": {
+          "n": 45,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 45,
+          "within": 37,
+          "pct": 82.2
+        },
+        "call_processing": {
+          "n": 45,
+          "median": 0.9,
+          "p": 1.8,
+          "target_n": 45,
+          "within": 24,
+          "pct": 53.3
+        },
+        "turnout": {
+          "n": 45,
+          "median": 1.4,
+          "p": 2.3,
+          "target_n": 45,
+          "within": 5,
+          "pct": 11.1
+        },
+        "travel": {
+          "n": 45,
+          "median": 6.5,
+          "p": 10.9,
+          "target_n": 45,
+          "within": 36,
+          "pct": 80.0
+        },
+        "total_response": {
+          "n": 45,
+          "median": 9.4,
+          "p": 14.1,
+          "target_n": 45,
+          "within": 32,
+          "pct": 71.1
+        },
+        "on_scene": {
+          "n": 45,
+          "median": 16.3,
+          "p": 27.6
+        },
+        "transport": {
+          "n": 35,
+          "median": 11.1,
+          "p": 28.1
+        },
+        "hospital_wall": {
+          "n": 35,
+          "median": 21.6,
+          "p": 33.6
+        }
+      },
+      {
+        "key": "00",
+        "class": "non-emergency",
+        "n": 43,
+        "call_answer": {
+          "n": 43,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 43,
+          "within": 39,
+          "pct": 90.7
+        },
+        "call_processing": {
+          "n": 43,
+          "median": 1.9,
+          "p": 3.8,
+          "target_n": 43,
+          "within": 25,
+          "pct": 58.1
+        },
+        "turnout": {
+          "n": 43,
+          "median": 1.7,
+          "p": 2.6,
+          "target_n": 43,
+          "within": 29,
+          "pct": 67.4
+        },
+        "travel": {
+          "n": 43,
+          "median": 6.3,
+          "p": 13.8,
+          "target_n": 43,
+          "within": 42,
+          "pct": 97.7
+        },
+        "total_response": {
+          "n": 43,
+          "median": 11.1,
+          "p": 17.3,
+          "target_n": 43,
+          "within": 42,
+          "pct": 97.7
+        },
+        "on_scene": {
+          "n": 43,
+          "median": 19.6,
+          "p": 27.3
+        },
+        "transport": {
+          "n": 17,
+          "median": 13.5,
+          "p": 21.5
+        },
+        "hospital_wall": {
+          "n": 17,
+          "median": 25.8,
+          "p": 50.7
+        }
+      },
+      {
+        "key": "01",
+        "class": "emergency",
+        "n": 38,
+        "call_answer": {
+          "n": 38,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 38,
+          "within": 37,
+          "pct": 97.4
+        },
+        "call_processing": {
+          "n": 38,
+          "median": 0.9,
+          "p": 1.4,
+          "target_n": 38,
+          "within": 25,
+          "pct": 65.8
+        },
+        "turnout": {
+          "n": 38,
+          "median": 1.4,
+          "p": 2.0,
+          "target_n": 38,
+          "within": 8,
+          "pct": 21.1
+        },
+        "travel": {
+          "n": 38,
+          "median": 5.8,
+          "p": 8.7,
+          "target_n": 38,
+          "within": 35,
+          "pct": 92.1
+        },
+        "total_response": {
+          "n": 38,
+          "median": 8.0,
+          "p": 11.7,
+          "target_n": 38,
+          "within": 35,
+          "pct": 92.1
+        },
+        "on_scene": {
+          "n": 38,
+          "median": 15.3,
+          "p": 22.5
+        },
+        "transport": {
+          "n": 33,
+          "median": 10.4,
+          "p": 21.2
+        },
+        "hospital_wall": {
+          "n": 33,
+          "median": 19.8,
+          "p": 37.4
+        }
+      },
+      {
+        "key": "01",
+        "class": "non-emergency",
+        "n": 32,
+        "call_answer": {
+          "n": 32,
+          "median": 0.2,
+          "p": 0.3,
+          "target_n": 32,
+          "within": 27,
+          "pct": 84.4
+        },
+        "call_processing": {
+          "n": 32,
+          "median": 2.0,
+          "p": 3.0,
+          "target_n": 32,
+          "within": 16,
+          "pct": 50.0
+        },
+        "turnout": {
+          "n": 32,
+          "median": 1.7,
+          "p": 2.4,
+          "target_n": 32,
+          "within": 23,
+          "pct": 71.9
+        },
+        "travel": {
+          "n": 32,
+          "median": 9.5,
+          "p": 18.6,
+          "target_n": 32,
+          "within": 30,
+          "pct": 93.8
+        },
+        "total_response": {
+          "n": 32,
+          "median": 13.0,
+          "p": 22.4,
+          "target_n": 32,
+          "within": 31,
+          "pct": 96.9
+        },
+        "on_scene": {
+          "n": 32,
+          "median": 16.7,
+          "p": 23.7
+        },
+        "transport": {
+          "n": 19,
+          "median": 14.5,
+          "p": 24.0
+        },
+        "hospital_wall": {
+          "n": 19,
+          "median": 21.9,
+          "p": 41.6
+        }
+      },
+      {
+        "key": "02",
+        "class": "emergency",
+        "n": 25,
+        "call_answer": {
+          "n": 25,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 25,
+          "within": 22,
+          "pct": 88.0
+        },
+        "call_processing": {
+          "n": 25,
+          "median": 1.0,
+          "p": 1.6,
+          "target_n": 25,
+          "within": 12,
+          "pct": 48.0
+        },
+        "turnout": {
+          "n": 25,
+          "median": 1.3,
+          "p": 2.3,
+          "target_n": 25,
+          "within": 5,
+          "pct": 20.0
+        },
+        "travel": {
+          "n": 25,
+          "median": 7.5,
+          "p": 10.6,
+          "target_n": 25,
+          "within": 22,
+          "pct": 88.0
+        },
+        "total_response": {
+          "n": 25,
+          "median": 10.0,
+          "p": 13.6,
+          "target_n": 25,
+          "within": 22,
+          "pct": 88.0
+        },
+        "on_scene": {
+          "n": 25,
+          "median": 15.3,
+          "p": 21.2
+        },
+        "transport": {
+          "n": 19,
+          "median": 17.7,
+          "p": 27.3
+        },
+        "hospital_wall": {
+          "n": 19,
+          "median": 20.1,
+          "p": 33.5
+        }
+      },
+      {
+        "key": "02",
+        "class": "non-emergency",
+        "n": 36,
+        "call_answer": {
+          "n": 36,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 36,
+          "within": 33,
+          "pct": 91.7
+        },
+        "call_processing": {
+          "n": 36,
+          "median": 1.9,
+          "p": 3.4,
+          "target_n": 36,
+          "within": 20,
+          "pct": 55.6
+        },
+        "turnout": {
+          "n": 36,
+          "median": 1.5,
+          "p": 2.3,
+          "target_n": 36,
+          "within": 29,
+          "pct": 80.6
+        },
+        "travel": {
+          "n": 36,
+          "median": 8.0,
+          "p": 18.3,
+          "target_n": 36,
+          "within": 34,
+          "pct": 94.4
+        },
+        "total_response": {
+          "n": 36,
+          "median": 11.8,
+          "p": 23.5,
+          "target_n": 36,
+          "within": 35,
+          "pct": 97.2
+        },
+        "on_scene": {
+          "n": 36,
+          "median": 17.7,
+          "p": 32.4
+        },
+        "transport": {
+          "n": 16,
+          "median": 10.2,
+          "p": 23.3
+        },
+        "hospital_wall": {
+          "n": 16,
+          "median": 23.6,
+          "p": 36.7
+        }
+      },
+      {
+        "key": "03",
+        "class": "emergency",
+        "n": 31,
+        "call_answer": {
+          "n": 31,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 31,
+          "within": 30,
+          "pct": 96.8
+        },
+        "call_processing": {
+          "n": 31,
+          "median": 0.9,
+          "p": 1.5,
+          "target_n": 31,
+          "within": 18,
+          "pct": 58.1
+        },
+        "turnout": {
+          "n": 31,
+          "median": 1.4,
+          "p": 2.2,
+          "target_n": 31,
+          "within": 7,
+          "pct": 22.6
+        },
+        "travel": {
+          "n": 31,
+          "median": 7.0,
+          "p": 13.8,
+          "target_n": 31,
+          "within": 21,
+          "pct": 67.7
+        },
+        "total_response": {
+          "n": 31,
+          "median": 9.4,
+          "p": 16.2,
+          "target_n": 31,
+          "within": 23,
+          "pct": 74.2
+        },
+        "on_scene": {
+          "n": 31,
+          "median": 15.8,
+          "p": 24.8
+        },
+        "transport": {
+          "n": 22,
+          "median": 13.9,
+          "p": 27.7
+        },
+        "hospital_wall": {
+          "n": 22,
+          "median": 18.6,
+          "p": 33.2
+        }
+      },
+      {
+        "key": "03",
+        "class": "non-emergency",
+        "n": 31,
+        "call_answer": {
+          "n": 31,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 31,
+          "within": 28,
+          "pct": 90.3
+        },
+        "call_processing": {
+          "n": 31,
+          "median": 1.9,
+          "p": 3.1,
+          "target_n": 31,
+          "within": 16,
+          "pct": 51.6
+        },
+        "turnout": {
+          "n": 31,
+          "median": 1.5,
+          "p": 2.2,
+          "target_n": 31,
+          "within": 24,
+          "pct": 77.4
+        },
+        "travel": {
+          "n": 31,
+          "median": 6.8,
+          "p": 16.3,
+          "target_n": 31,
+          "within": 31,
+          "pct": 100.0
+        },
+        "total_response": {
+          "n": 31,
+          "median": 10.8,
+          "p": 20.0,
+          "target_n": 31,
+          "within": 31,
+          "pct": 100.0
+        },
+        "on_scene": {
+          "n": 31,
+          "median": 16.9,
+          "p": 25.3
+        },
+        "transport": {
+          "n": 17,
+          "median": 13.2,
+          "p": 34.9
+        },
+        "hospital_wall": {
+          "n": 17,
+          "median": 18.4,
+          "p": 44.2
+        }
+      },
+      {
+        "key": "04",
+        "class": "emergency",
+        "n": 46,
+        "call_answer": {
+          "n": 46,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 46,
+          "within": 43,
+          "pct": 93.5
+        },
+        "call_processing": {
+          "n": 46,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 46,
+          "within": 29,
+          "pct": 63.0
+        },
+        "turnout": {
+          "n": 46,
+          "median": 1.6,
+          "p": 2.3,
+          "target_n": 46,
+          "within": 10,
+          "pct": 21.7
+        },
+        "travel": {
+          "n": 46,
+          "median": 6.0,
+          "p": 13.5,
+          "target_n": 46,
+          "within": 33,
+          "pct": 71.7
+        },
+        "total_response": {
+          "n": 46,
+          "median": 8.7,
+          "p": 16.5,
+          "target_n": 46,
+          "within": 35,
+          "pct": 76.1
+        },
+        "on_scene": {
+          "n": 46,
+          "median": 14.1,
+          "p": 27.6
+        },
+        "transport": {
+          "n": 39,
+          "median": 10.1,
+          "p": 28.1
+        },
+        "hospital_wall": {
+          "n": 39,
+          "median": 22.3,
+          "p": 40.1
+        }
+      },
+      {
+        "key": "04",
+        "class": "non-emergency",
+        "n": 29,
+        "call_answer": {
+          "n": 29,
+          "median": 0.2,
+          "p": 0.3,
+          "target_n": 29,
+          "within": 25,
+          "pct": 86.2
+        },
+        "call_processing": {
+          "n": 29,
+          "median": 1.7,
+          "p": 3.6,
+          "target_n": 29,
+          "within": 17,
+          "pct": 58.6
+        },
+        "turnout": {
+          "n": 29,
+          "median": 1.2,
+          "p": 2.3,
+          "target_n": 29,
+          "within": 22,
+          "pct": 75.9
+        },
+        "travel": {
+          "n": 29,
+          "median": 6.6,
+          "p": 14.0,
+          "target_n": 29,
+          "within": 29,
+          "pct": 100.0
+        },
+        "total_response": {
+          "n": 29,
+          "median": 10.9,
+          "p": 17.6,
+          "target_n": 29,
+          "within": 29,
+          "pct": 100.0
+        },
+        "on_scene": {
+          "n": 29,
+          "median": 18.8,
+          "p": 25.3
+        },
+        "transport": {
+          "n": 16,
+          "median": 12.0,
+          "p": 27.9
+        },
+        "hospital_wall": {
+          "n": 16,
+          "median": 23.3,
+          "p": 53.4
+        }
+      },
+      {
+        "key": "05",
+        "class": "emergency",
+        "n": 39,
+        "call_answer": {
+          "n": 39,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 39,
+          "within": 38,
+          "pct": 97.4
+        },
+        "call_processing": {
+          "n": 39,
+          "median": 1.0,
+          "p": 1.5,
+          "target_n": 39,
+          "within": 19,
+          "pct": 48.7
+        },
+        "turnout": {
+          "n": 39,
+          "median": 1.6,
+          "p": 2.4,
+          "target_n": 39,
+          "within": 7,
+          "pct": 17.9
+        },
+        "travel": {
+          "n": 39,
+          "median": 6.2,
+          "p": 11.2,
+          "target_n": 39,
+          "within": 31,
+          "pct": 79.5
+        },
+        "total_response": {
+          "n": 39,
+          "median": 9.3,
+          "p": 14.0,
+          "target_n": 39,
+          "within": 32,
+          "pct": 82.1
+        },
+        "on_scene": {
+          "n": 39,
+          "median": 16.8,
+          "p": 27.4
+        },
+        "transport": {
+          "n": 26,
+          "median": 15.3,
+          "p": 27.2
+        },
+        "hospital_wall": {
+          "n": 26,
+          "median": 19.2,
+          "p": 41.2
+        }
+      },
+      {
+        "key": "05",
+        "class": "non-emergency",
+        "n": 46,
+        "call_answer": {
+          "n": 46,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 46,
+          "within": 36,
+          "pct": 78.3
+        },
+        "call_processing": {
+          "n": 46,
+          "median": 1.8,
+          "p": 3.6,
+          "target_n": 46,
+          "within": 25,
+          "pct": 54.3
+        },
+        "turnout": {
+          "n": 46,
+          "median": 1.5,
+          "p": 2.7,
+          "target_n": 46,
+          "within": 36,
+          "pct": 78.3
+        },
+        "travel": {
+          "n": 46,
+          "median": 7.7,
+          "p": 14.5,
+          "target_n": 46,
+          "within": 45,
+          "pct": 97.8
+        },
+        "total_response": {
+          "n": 46,
+          "median": 11.6,
+          "p": 19.7,
+          "target_n": 46,
+          "within": 45,
+          "pct": 97.8
+        },
+        "on_scene": {
+          "n": 46,
+          "median": 16.7,
+          "p": 27.1
+        },
+        "transport": {
+          "n": 29,
+          "median": 12.5,
+          "p": 24.0
+        },
+        "hospital_wall": {
+          "n": 29,
+          "median": 23.9,
+          "p": 42.8
+        }
+      },
+      {
+        "key": "06",
+        "class": "emergency",
+        "n": 63,
+        "call_answer": {
+          "n": 63,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 63,
+          "within": 55,
+          "pct": 87.3
+        },
+        "call_processing": {
+          "n": 63,
+          "median": 0.9,
+          "p": 1.6,
+          "target_n": 63,
+          "within": 37,
+          "pct": 58.7
+        },
+        "turnout": {
+          "n": 63,
+          "median": 1.1,
+          "p": 1.7,
+          "target_n": 63,
+          "within": 27,
+          "pct": 42.9
+        },
+        "travel": {
+          "n": 63,
+          "median": 6.6,
+          "p": 12.5,
+          "target_n": 63,
+          "within": 51,
+          "pct": 81.0
+        },
+        "total_response": {
+          "n": 63,
+          "median": 8.9,
+          "p": 14.7,
+          "target_n": 63,
+          "within": 53,
+          "pct": 84.1
+        },
+        "on_scene": {
+          "n": 63,
+          "median": 15.2,
+          "p": 25.1
+        },
+        "transport": {
+          "n": 47,
+          "median": 14.8,
+          "p": 34.6
+        },
+        "hospital_wall": {
+          "n": 47,
+          "median": 21.7,
+          "p": 34.2
+        }
+      },
+      {
+        "key": "06",
+        "class": "non-emergency",
+        "n": 49,
+        "call_answer": {
+          "n": 49,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 49,
+          "within": 44,
+          "pct": 89.8
+        },
+        "call_processing": {
+          "n": 49,
+          "median": 1.8,
+          "p": 3.6,
+          "target_n": 49,
+          "within": 27,
+          "pct": 55.1
+        },
+        "turnout": {
+          "n": 49,
+          "median": 0.9,
+          "p": 1.6,
+          "target_n": 49,
+          "within": 48,
+          "pct": 98.0
+        },
+        "travel": {
+          "n": 49,
+          "median": 7.1,
+          "p": 16.1,
+          "target_n": 49,
+          "within": 49,
+          "pct": 100.0
+        },
+        "total_response": {
+          "n": 49,
+          "median": 10.8,
+          "p": 20.2,
+          "target_n": 49,
+          "within": 49,
+          "pct": 100.0
+        },
+        "on_scene": {
+          "n": 49,
+          "median": 17.2,
+          "p": 27.2
+        },
+        "transport": {
+          "n": 32,
+          "median": 16.5,
+          "p": 27.6
+        },
+        "hospital_wall": {
+          "n": 32,
+          "median": 22.7,
+          "p": 48.7
+        }
+      },
+      {
+        "key": "07",
+        "class": "emergency",
+        "n": 85,
+        "call_answer": {
+          "n": 85,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 85,
+          "within": 78,
+          "pct": 91.8
+        },
+        "call_processing": {
+          "n": 85,
+          "median": 1.1,
+          "p": 1.7,
+          "target_n": 85,
+          "within": 36,
+          "pct": 42.4
+        },
+        "turnout": {
+          "n": 85,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 85,
+          "within": 51,
+          "pct": 60.0
+        },
+        "travel": {
+          "n": 85,
+          "median": 7.6,
+          "p": 17.1,
+          "target_n": 85,
+          "within": 58,
+          "pct": 68.2
+        },
+        "total_response": {
+          "n": 85,
+          "median": 9.7,
+          "p": 19.6,
+          "target_n": 85,
+          "within": 64,
+          "pct": 75.3
+        },
+        "on_scene": {
+          "n": 85,
+          "median": 16.0,
+          "p": 23.2
+        },
+        "transport": {
+          "n": 70,
+          "median": 13.1,
+          "p": 26.0
+        },
+        "hospital_wall": {
+          "n": 70,
+          "median": 22.5,
+          "p": 35.4
+        }
+      },
+      {
+        "key": "07",
+        "class": "non-emergency",
+        "n": 79,
+        "call_answer": {
+          "n": 79,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 79,
+          "within": 74,
+          "pct": 93.7
+        },
+        "call_processing": {
+          "n": 79,
+          "median": 1.7,
+          "p": 3.3,
+          "target_n": 79,
+          "within": 48,
+          "pct": 60.8
+        },
+        "turnout": {
+          "n": 79,
+          "median": 0.9,
+          "p": 1.5,
+          "target_n": 79,
+          "within": 79,
+          "pct": 100.0
+        },
+        "travel": {
+          "n": 79,
+          "median": 7.0,
+          "p": 19.1,
+          "target_n": 79,
+          "within": 73,
+          "pct": 92.4
+        },
+        "total_response": {
+          "n": 79,
+          "median": 10.7,
+          "p": 21.6,
+          "target_n": 79,
+          "within": 76,
+          "pct": 96.2
+        },
+        "on_scene": {
+          "n": 79,
+          "median": 17.2,
+          "p": 27.6
+        },
+        "transport": {
+          "n": 46,
+          "median": 11.4,
+          "p": 21.6
+        },
+        "hospital_wall": {
+          "n": 46,
+          "median": 24.6,
+          "p": 46.6
+        }
+      },
+      {
+        "key": "08",
+        "class": "emergency",
+        "n": 107,
+        "call_answer": {
+          "n": 107,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 107,
+          "within": 100,
+          "pct": 93.5
+        },
+        "call_processing": {
+          "n": 107,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 107,
+          "within": 60,
+          "pct": 56.1
+        },
+        "turnout": {
+          "n": 107,
+          "median": 1.0,
+          "p": 1.9,
+          "target_n": 107,
+          "within": 55,
+          "pct": 51.4
+        },
+        "travel": {
+          "n": 107,
+          "median": 6.5,
+          "p": 14.7,
+          "target_n": 107,
+          "within": 83,
+          "pct": 77.6
+        },
+        "total_response": {
+          "n": 107,
+          "median": 9.2,
+          "p": 17.1,
+          "target_n": 107,
+          "within": 87,
+          "pct": 81.3
+        },
+        "on_scene": {
+          "n": 107,
+          "median": 16.4,
+          "p": 25.9
+        },
+        "transport": {
+          "n": 88,
+          "median": 13.4,
+          "p": 31.0
+        },
+        "hospital_wall": {
+          "n": 88,
+          "median": 20.0,
+          "p": 38.4
+        }
+      },
+      {
+        "key": "08",
+        "class": "non-emergency",
+        "n": 75,
+        "call_answer": {
+          "n": 75,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 75,
+          "within": 66,
+          "pct": 88.0
+        },
+        "call_processing": {
+          "n": 75,
+          "median": 1.6,
+          "p": 3.0,
+          "target_n": 75,
+          "within": 44,
+          "pct": 58.7
+        },
+        "turnout": {
+          "n": 75,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 75,
+          "within": 74,
+          "pct": 98.7
+        },
+        "travel": {
+          "n": 75,
+          "median": 7.8,
+          "p": 17.8,
+          "target_n": 75,
+          "within": 72,
+          "pct": 96.0
+        },
+        "total_response": {
+          "n": 75,
+          "median": 10.8,
+          "p": 20.1,
+          "target_n": 75,
+          "within": 74,
+          "pct": 98.7
+        },
+        "on_scene": {
+          "n": 75,
+          "median": 16.7,
+          "p": 26.8
+        },
+        "transport": {
+          "n": 43,
+          "median": 12.7,
+          "p": 28.4
+        },
+        "hospital_wall": {
+          "n": 43,
+          "median": 18.9,
+          "p": 37.9
+        }
+      },
+      {
+        "key": "09",
+        "class": "emergency",
+        "n": 120,
+        "call_answer": {
+          "n": 120,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 120,
+          "within": 111,
+          "pct": 92.5
+        },
+        "call_processing": {
+          "n": 120,
+          "median": 0.9,
+          "p": 1.8,
+          "target_n": 120,
+          "within": 66,
+          "pct": 55.0
+        },
+        "turnout": {
+          "n": 120,
+          "median": 0.9,
+          "p": 1.6,
+          "target_n": 120,
+          "within": 68,
+          "pct": 56.7
+        },
+        "travel": {
+          "n": 120,
+          "median": 6.0,
+          "p": 12.4,
+          "target_n": 120,
+          "within": 102,
+          "pct": 85.0
+        },
+        "total_response": {
+          "n": 120,
+          "median": 8.6,
+          "p": 15.2,
+          "target_n": 120,
+          "within": 103,
+          "pct": 85.8
+        },
+        "on_scene": {
+          "n": 120,
+          "median": 15.5,
+          "p": 24.5
+        },
+        "transport": {
+          "n": 102,
+          "median": 12.7,
+          "p": 28.3
+        },
+        "hospital_wall": {
+          "n": 102,
+          "median": 23.4,
+          "p": 39.3
+        }
+      },
+      {
+        "key": "09",
+        "class": "non-emergency",
+        "n": 107,
+        "call_answer": {
+          "n": 107,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 107,
+          "within": 100,
+          "pct": 93.5
+        },
+        "call_processing": {
+          "n": 107,
+          "median": 2.1,
+          "p": 3.7,
+          "target_n": 107,
+          "within": 52,
+          "pct": 48.6
+        },
+        "turnout": {
+          "n": 107,
+          "median": 1.0,
+          "p": 1.5,
+          "target_n": 107,
+          "within": 102,
+          "pct": 95.3
+        },
+        "travel": {
+          "n": 107,
+          "median": 8.3,
+          "p": 15.9,
+          "target_n": 107,
+          "within": 104,
+          "pct": 97.2
+        },
+        "total_response": {
+          "n": 107,
+          "median": 11.4,
+          "p": 19.1,
+          "target_n": 107,
+          "within": 107,
+          "pct": 100.0
+        },
+        "on_scene": {
+          "n": 107,
+          "median": 16.6,
+          "p": 26.5
+        },
+        "transport": {
+          "n": 58,
+          "median": 12.9,
+          "p": 24.7
+        },
+        "hospital_wall": {
+          "n": 58,
+          "median": 20.1,
+          "p": 45.4
+        }
+      },
+      {
+        "key": "10",
+        "class": "emergency",
+        "n": 138,
+        "call_answer": {
+          "n": 138,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 138,
+          "within": 130,
+          "pct": 94.2
+        },
+        "call_processing": {
+          "n": 138,
+          "median": 0.9,
+          "p": 1.8,
+          "target_n": 138,
+          "within": 80,
+          "pct": 58.0
+        },
+        "turnout": {
+          "n": 138,
+          "median": 0.8,
+          "p": 1.4,
+          "target_n": 138,
+          "within": 94,
+          "pct": 68.1
+        },
+        "travel": {
+          "n": 138,
+          "median": 6.3,
+          "p": 13.4,
+          "target_n": 138,
+          "within": 112,
+          "pct": 81.2
+        },
+        "total_response": {
+          "n": 138,
+          "median": 8.5,
+          "p": 15.8,
+          "target_n": 138,
+          "within": 117,
+          "pct": 84.8
+        },
+        "on_scene": {
+          "n": 138,
+          "median": 16.0,
+          "p": 24.8
+        },
+        "transport": {
+          "n": 113,
+          "median": 12.1,
+          "p": 29.9
+        },
+        "hospital_wall": {
+          "n": 113,
+          "median": 23.8,
+          "p": 40.0
+        }
+      },
+      {
+        "key": "10",
+        "class": "non-emergency",
+        "n": 105,
+        "call_answer": {
+          "n": 105,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 105,
+          "within": 97,
+          "pct": 92.4
+        },
+        "call_processing": {
+          "n": 105,
+          "median": 1.8,
+          "p": 3.6,
+          "target_n": 105,
+          "within": 68,
+          "pct": 64.8
+        },
+        "turnout": {
+          "n": 105,
+          "median": 0.9,
+          "p": 1.5,
+          "target_n": 105,
+          "within": 102,
+          "pct": 97.1
+        },
+        "travel": {
+          "n": 105,
+          "median": 8.9,
+          "p": 16.9,
+          "target_n": 105,
+          "within": 102,
+          "pct": 97.1
+        },
+        "total_response": {
+          "n": 105,
+          "median": 11.7,
+          "p": 22.9,
+          "target_n": 105,
+          "within": 103,
+          "pct": 98.1
+        },
+        "on_scene": {
+          "n": 105,
+          "median": 16.6,
+          "p": 26.3
+        },
+        "transport": {
+          "n": 55,
+          "median": 13.0,
+          "p": 28.1
+        },
+        "hospital_wall": {
+          "n": 55,
+          "median": 22.0,
+          "p": 36.5
+        }
+      },
+      {
+        "key": "11",
+        "class": "emergency",
+        "n": 107,
+        "call_answer": {
+          "n": 107,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 107,
+          "within": 96,
+          "pct": 89.7
+        },
+        "call_processing": {
+          "n": 107,
+          "median": 0.8,
+          "p": 1.7,
+          "target_n": 107,
+          "within": 72,
+          "pct": 67.3
+        },
+        "turnout": {
+          "n": 107,
+          "median": 1.0,
+          "p": 1.6,
+          "target_n": 107,
+          "within": 55,
+          "pct": 51.4
+        },
+        "travel": {
+          "n": 107,
+          "median": 6.7,
+          "p": 15.2,
+          "target_n": 107,
+          "within": 82,
+          "pct": 76.6
+        },
+        "total_response": {
+          "n": 107,
+          "median": 9.2,
+          "p": 18.9,
+          "target_n": 107,
+          "within": 87,
+          "pct": 81.3
+        },
+        "on_scene": {
+          "n": 107,
+          "median": 14.8,
+          "p": 24.6
+        },
+        "transport": {
+          "n": 84,
+          "median": 13.8,
+          "p": 28.1
+        },
+        "hospital_wall": {
+          "n": 84,
+          "median": 23.5,
+          "p": 45.2
+        }
+      },
+      {
+        "key": "11",
+        "class": "non-emergency",
+        "n": 116,
+        "call_answer": {
+          "n": 116,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 116,
+          "within": 104,
+          "pct": 89.7
+        },
+        "call_processing": {
+          "n": 116,
+          "median": 1.9,
+          "p": 3.3,
+          "target_n": 116,
+          "within": 62,
+          "pct": 53.4
+        },
+        "turnout": {
+          "n": 116,
+          "median": 0.9,
+          "p": 1.5,
+          "target_n": 116,
+          "within": 112,
+          "pct": 96.6
+        },
+        "travel": {
+          "n": 116,
+          "median": 7.6,
+          "p": 14.5,
+          "target_n": 116,
+          "within": 113,
+          "pct": 97.4
+        },
+        "total_response": {
+          "n": 116,
+          "median": 11.0,
+          "p": 17.4,
+          "target_n": 116,
+          "within": 115,
+          "pct": 99.1
+        },
+        "on_scene": {
+          "n": 116,
+          "median": 17.5,
+          "p": 26.5
+        },
+        "transport": {
+          "n": 67,
+          "median": 14.9,
+          "p": 27.5
+        },
+        "hospital_wall": {
+          "n": 67,
+          "median": 25.6,
+          "p": 41.4
+        }
+      },
+      {
+        "key": "12",
+        "class": "emergency",
+        "n": 137,
+        "call_answer": {
+          "n": 137,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 137,
+          "within": 125,
+          "pct": 91.2
+        },
+        "call_processing": {
+          "n": 137,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 137,
+          "within": 72,
+          "pct": 52.6
+        },
+        "turnout": {
+          "n": 137,
+          "median": 0.9,
+          "p": 1.5,
+          "target_n": 137,
+          "within": 83,
+          "pct": 60.6
+        },
+        "travel": {
+          "n": 137,
+          "median": 6.8,
+          "p": 14.0,
+          "target_n": 137,
+          "within": 110,
+          "pct": 80.3
+        },
+        "total_response": {
+          "n": 137,
+          "median": 8.9,
+          "p": 17.1,
+          "target_n": 137,
+          "within": 117,
+          "pct": 85.4
+        },
+        "on_scene": {
+          "n": 137,
+          "median": 16.1,
+          "p": 25.6
+        },
+        "transport": {
+          "n": 113,
+          "median": 14.2,
+          "p": 28.8
+        },
+        "hospital_wall": {
+          "n": 113,
+          "median": 33.6,
+          "p": 59.1
+        }
+      },
+      {
+        "key": "12",
+        "class": "non-emergency",
+        "n": 110,
+        "call_answer": {
+          "n": 110,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 110,
+          "within": 103,
+          "pct": 93.6
+        },
+        "call_processing": {
+          "n": 110,
+          "median": 1.8,
+          "p": 3.0,
+          "target_n": 110,
+          "within": 67,
+          "pct": 60.9
+        },
+        "turnout": {
+          "n": 110,
+          "median": 0.9,
+          "p": 1.5,
+          "target_n": 110,
+          "within": 107,
+          "pct": 97.3
+        },
+        "travel": {
+          "n": 110,
+          "median": 7.8,
+          "p": 14.8,
+          "target_n": 110,
+          "within": 109,
+          "pct": 99.1
+        },
+        "total_response": {
+          "n": 110,
+          "median": 10.8,
+          "p": 18.3,
+          "target_n": 110,
+          "within": 110,
+          "pct": 100.0
+        },
+        "on_scene": {
+          "n": 110,
+          "median": 17.2,
+          "p": 26.4
+        },
+        "transport": {
+          "n": 68,
+          "median": 13.3,
+          "p": 23.4
+        },
+        "hospital_wall": {
+          "n": 68,
+          "median": 26.3,
+          "p": 56.5
+        }
+      },
+      {
+        "key": "13",
+        "class": "emergency",
+        "n": 131,
+        "call_answer": {
+          "n": 131,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 131,
+          "within": 119,
+          "pct": 90.8
+        },
+        "call_processing": {
+          "n": 131,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 131,
+          "within": 77,
+          "pct": 58.8
+        },
+        "turnout": {
+          "n": 131,
+          "median": 1.0,
+          "p": 1.6,
+          "target_n": 131,
+          "within": 67,
+          "pct": 51.1
+        },
+        "travel": {
+          "n": 131,
+          "median": 6.6,
+          "p": 17.4,
+          "target_n": 131,
+          "within": 96,
+          "pct": 73.3
+        },
+        "total_response": {
+          "n": 131,
+          "median": 9.1,
+          "p": 20.1,
+          "target_n": 131,
+          "within": 105,
+          "pct": 80.2
+        },
+        "on_scene": {
+          "n": 131,
+          "median": 14.8,
+          "p": 25.7
+        },
+        "transport": {
+          "n": 113,
+          "median": 13.3,
+          "p": 27.9
+        },
+        "hospital_wall": {
+          "n": 113,
+          "median": 27.9,
+          "p": 48.5
+        }
+      },
+      {
+        "key": "13",
+        "class": "non-emergency",
+        "n": 112,
+        "call_answer": {
+          "n": 112,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 112,
+          "within": 99,
+          "pct": 88.4
+        },
+        "call_processing": {
+          "n": 112,
+          "median": 1.9,
+          "p": 3.5,
+          "target_n": 112,
+          "within": 62,
+          "pct": 55.4
+        },
+        "turnout": {
+          "n": 112,
+          "median": 0.9,
+          "p": 1.5,
+          "target_n": 112,
+          "within": 111,
+          "pct": 99.1
+        },
+        "travel": {
+          "n": 112,
+          "median": 7.1,
+          "p": 15.6,
+          "target_n": 112,
+          "within": 108,
+          "pct": 96.4
+        },
+        "total_response": {
+          "n": 112,
+          "median": 10.6,
+          "p": 18.6,
+          "target_n": 112,
+          "within": 109,
+          "pct": 97.3
+        },
+        "on_scene": {
+          "n": 112,
+          "median": 17.0,
+          "p": 28.9
+        },
+        "transport": {
+          "n": 59,
+          "median": 12.1,
+          "p": 29.1
+        },
+        "hospital_wall": {
+          "n": 59,
+          "median": 26.8,
+          "p": 57.2
+        }
+      },
+      {
+        "key": "14",
+        "class": "emergency",
+        "n": 115,
+        "call_answer": {
+          "n": 115,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 115,
+          "within": 106,
+          "pct": 92.2
+        },
+        "call_processing": {
+          "n": 115,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 115,
+          "within": 58,
+          "pct": 50.4
+        },
+        "turnout": {
+          "n": 115,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 115,
+          "within": 63,
+          "pct": 54.8
+        },
+        "travel": {
+          "n": 115,
+          "median": 6.2,
+          "p": 12.1,
+          "target_n": 115,
+          "within": 88,
+          "pct": 76.5
+        },
+        "total_response": {
+          "n": 115,
+          "median": 8.6,
+          "p": 14.5,
+          "target_n": 115,
+          "within": 94,
+          "pct": 81.7
+        },
+        "on_scene": {
+          "n": 115,
+          "median": 16.1,
+          "p": 25.1
+        },
+        "transport": {
+          "n": 91,
+          "median": 12.3,
+          "p": 25.1
+        },
+        "hospital_wall": {
+          "n": 91,
+          "median": 30.7,
+          "p": 55.9
+        }
+      },
+      {
+        "key": "14",
+        "class": "non-emergency",
+        "n": 114,
+        "call_answer": {
+          "n": 114,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 114,
+          "within": 106,
+          "pct": 93.0
+        },
+        "call_processing": {
+          "n": 114,
+          "median": 1.8,
+          "p": 3.1,
+          "target_n": 114,
+          "within": 65,
+          "pct": 57.0
+        },
+        "turnout": {
+          "n": 114,
+          "median": 0.9,
+          "p": 1.6,
+          "target_n": 114,
+          "within": 111,
+          "pct": 97.4
+        },
+        "travel": {
+          "n": 114,
+          "median": 8.6,
+          "p": 19.9,
+          "target_n": 114,
+          "within": 106,
+          "pct": 93.0
+        },
+        "total_response": {
+          "n": 114,
+          "median": 11.6,
+          "p": 23.1,
+          "target_n": 114,
+          "within": 111,
+          "pct": 97.4
+        },
+        "on_scene": {
+          "n": 114,
+          "median": 16.9,
+          "p": 26.6
+        },
+        "transport": {
+          "n": 67,
+          "median": 13.2,
+          "p": 23.8
+        },
+        "hospital_wall": {
+          "n": 67,
+          "median": 26.9,
+          "p": 51.7
+        }
+      },
+      {
+        "key": "15",
+        "class": "emergency",
+        "n": 146,
+        "call_answer": {
+          "n": 146,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 146,
+          "within": 136,
+          "pct": 93.2
+        },
+        "call_processing": {
+          "n": 146,
+          "median": 1.0,
+          "p": 1.6,
+          "target_n": 146,
+          "within": 76,
+          "pct": 52.1
+        },
+        "turnout": {
+          "n": 146,
+          "median": 0.9,
+          "p": 1.5,
+          "target_n": 146,
+          "within": 88,
+          "pct": 60.3
+        },
+        "travel": {
+          "n": 146,
+          "median": 6.2,
+          "p": 13.1,
+          "target_n": 146,
+          "within": 120,
+          "pct": 82.2
+        },
+        "total_response": {
+          "n": 146,
+          "median": 8.7,
+          "p": 15.1,
+          "target_n": 146,
+          "within": 125,
+          "pct": 85.6
+        },
+        "on_scene": {
+          "n": 146,
+          "median": 15.3,
+          "p": 23.7
+        },
+        "transport": {
+          "n": 114,
+          "median": 12.0,
+          "p": 26.2
+        },
+        "hospital_wall": {
+          "n": 114,
+          "median": 29.6,
+          "p": 53.7
+        }
+      },
+      {
+        "key": "15",
+        "class": "non-emergency",
+        "n": 116,
+        "call_answer": {
+          "n": 116,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 116,
+          "within": 112,
+          "pct": 96.6
+        },
+        "call_processing": {
+          "n": 116,
+          "median": 1.8,
+          "p": 3.4,
+          "target_n": 116,
+          "within": 70,
+          "pct": 60.3
+        },
+        "turnout": {
+          "n": 116,
+          "median": 0.9,
+          "p": 1.5,
+          "target_n": 116,
+          "within": 114,
+          "pct": 98.3
+        },
+        "travel": {
+          "n": 116,
+          "median": 7.5,
+          "p": 16.7,
+          "target_n": 116,
+          "within": 114,
+          "pct": 98.3
+        },
+        "total_response": {
+          "n": 116,
+          "median": 10.5,
+          "p": 21.3,
+          "target_n": 116,
+          "within": 113,
+          "pct": 97.4
+        },
+        "on_scene": {
+          "n": 116,
+          "median": 17.4,
+          "p": 27.3
+        },
+        "transport": {
+          "n": 58,
+          "median": 14.1,
+          "p": 23.9
+        },
+        "hospital_wall": {
+          "n": 58,
+          "median": 30.3,
+          "p": 55.2
+        }
+      },
+      {
+        "key": "16",
+        "class": "emergency",
+        "n": 151,
+        "call_answer": {
+          "n": 151,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 151,
+          "within": 133,
+          "pct": 88.1
+        },
+        "call_processing": {
+          "n": 151,
+          "median": 1.0,
+          "p": 1.6,
+          "target_n": 151,
+          "within": 80,
+          "pct": 53.0
+        },
+        "turnout": {
+          "n": 151,
+          "median": 1.0,
+          "p": 1.6,
+          "target_n": 151,
+          "within": 79,
+          "pct": 52.3
+        },
+        "travel": {
+          "n": 151,
+          "median": 6.5,
+          "p": 14.7,
+          "target_n": 151,
+          "within": 114,
+          "pct": 75.5
+        },
+        "total_response": {
+          "n": 151,
+          "median": 8.8,
+          "p": 17.6,
+          "target_n": 151,
+          "within": 117,
+          "pct": 77.5
+        },
+        "on_scene": {
+          "n": 151,
+          "median": 15.2,
+          "p": 25.5
+        },
+        "transport": {
+          "n": 117,
+          "median": 12.2,
+          "p": 24.9
+        },
+        "hospital_wall": {
+          "n": 117,
+          "median": 28.4,
+          "p": 51.8
+        }
+      },
+      {
+        "key": "16",
+        "class": "non-emergency",
+        "n": 99,
+        "call_answer": {
+          "n": 99,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 99,
+          "within": 85,
+          "pct": 85.9
+        },
+        "call_processing": {
+          "n": 99,
+          "median": 1.8,
+          "p": 3.3,
+          "target_n": 99,
+          "within": 59,
+          "pct": 59.6
+        },
+        "turnout": {
+          "n": 99,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 99,
+          "within": 96,
+          "pct": 97.0
+        },
+        "travel": {
+          "n": 99,
+          "median": 8.7,
+          "p": 17.9,
+          "target_n": 99,
+          "within": 95,
+          "pct": 96.0
+        },
+        "total_response": {
+          "n": 99,
+          "median": 11.6,
+          "p": 22.1,
+          "target_n": 99,
+          "within": 99,
+          "pct": 100.0
+        },
+        "on_scene": {
+          "n": 99,
+          "median": 17.6,
+          "p": 25.5
+        },
+        "transport": {
+          "n": 61,
+          "median": 12.8,
+          "p": 20.2
+        },
+        "hospital_wall": {
+          "n": 61,
+          "median": 27.1,
+          "p": 48.3
+        }
+      },
+      {
+        "key": "17",
+        "class": "emergency",
+        "n": 117,
+        "call_answer": {
+          "n": 117,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 117,
+          "within": 105,
+          "pct": 89.7
+        },
+        "call_processing": {
+          "n": 117,
+          "median": 0.8,
+          "p": 1.7,
+          "target_n": 117,
+          "within": 70,
+          "pct": 59.8
+        },
+        "turnout": {
+          "n": 117,
+          "median": 1.0,
+          "p": 1.6,
+          "target_n": 117,
+          "within": 62,
+          "pct": 53.0
+        },
+        "travel": {
+          "n": 117,
+          "median": 6.5,
+          "p": 15.1,
+          "target_n": 117,
+          "within": 91,
+          "pct": 77.8
+        },
+        "total_response": {
+          "n": 117,
+          "median": 8.9,
+          "p": 17.6,
+          "target_n": 117,
+          "within": 97,
+          "pct": 82.9
+        },
+        "on_scene": {
+          "n": 117,
+          "median": 16.2,
+          "p": 27.6
+        },
+        "transport": {
+          "n": 91,
+          "median": 13.2,
+          "p": 29.0
+        },
+        "hospital_wall": {
+          "n": 91,
+          "median": 29.3,
+          "p": 56.5
+        }
+      },
+      {
+        "key": "17",
+        "class": "non-emergency",
+        "n": 124,
+        "call_answer": {
+          "n": 124,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 124,
+          "within": 111,
+          "pct": 89.5
+        },
+        "call_processing": {
+          "n": 124,
+          "median": 1.7,
+          "p": 3.3,
+          "target_n": 124,
+          "within": 70,
+          "pct": 56.5
+        },
+        "turnout": {
+          "n": 124,
+          "median": 1.0,
+          "p": 1.6,
+          "target_n": 124,
+          "within": 118,
+          "pct": 95.2
+        },
+        "travel": {
+          "n": 124,
+          "median": 8.3,
+          "p": 17.6,
+          "target_n": 124,
+          "within": 119,
+          "pct": 96.0
+        },
+        "total_response": {
+          "n": 124,
+          "median": 11.1,
+          "p": 22.4,
+          "target_n": 124,
+          "within": 121,
+          "pct": 97.6
+        },
+        "on_scene": {
+          "n": 124,
+          "median": 17.9,
+          "p": 27.9
+        },
+        "transport": {
+          "n": 65,
+          "median": 12.8,
+          "p": 31.0
+        },
+        "hospital_wall": {
+          "n": 65,
+          "median": 29.5,
+          "p": 54.1
+        }
+      },
+      {
+        "key": "18",
+        "class": "emergency",
+        "n": 129,
+        "call_answer": {
+          "n": 129,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 129,
+          "within": 122,
+          "pct": 94.6
+        },
+        "call_processing": {
+          "n": 129,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 129,
+          "within": 65,
+          "pct": 50.4
+        },
+        "turnout": {
+          "n": 129,
+          "median": 1.0,
+          "p": 1.6,
+          "target_n": 129,
+          "within": 66,
+          "pct": 51.2
+        },
+        "travel": {
+          "n": 129,
+          "median": 6.0,
+          "p": 15.9,
+          "target_n": 129,
+          "within": 97,
+          "pct": 75.2
+        },
+        "total_response": {
+          "n": 129,
+          "median": 8.6,
+          "p": 18.5,
+          "target_n": 129,
+          "within": 107,
+          "pct": 82.9
+        },
+        "on_scene": {
+          "n": 129,
+          "median": 15.0,
+          "p": 24.1
+        },
+        "transport": {
+          "n": 104,
+          "median": 11.0,
+          "p": 24.4
+        },
+        "hospital_wall": {
+          "n": 104,
+          "median": 28.3,
+          "p": 47.9
+        }
+      },
+      {
+        "key": "18",
+        "class": "non-emergency",
+        "n": 91,
+        "call_answer": {
+          "n": 91,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 91,
+          "within": 80,
+          "pct": 87.9
+        },
+        "call_processing": {
+          "n": 91,
+          "median": 1.9,
+          "p": 3.7,
+          "target_n": 91,
+          "within": 51,
+          "pct": 56.0
+        },
+        "turnout": {
+          "n": 91,
+          "median": 0.9,
+          "p": 1.4,
+          "target_n": 91,
+          "within": 87,
+          "pct": 95.6
+        },
+        "travel": {
+          "n": 91,
+          "median": 8.5,
+          "p": 19.2,
+          "target_n": 91,
+          "within": 84,
+          "pct": 92.3
+        },
+        "total_response": {
+          "n": 91,
+          "median": 11.9,
+          "p": 21.4,
+          "target_n": 91,
+          "within": 87,
+          "pct": 95.6
+        },
+        "on_scene": {
+          "n": 91,
+          "median": 16.0,
+          "p": 26.4
+        },
+        "transport": {
+          "n": 52,
+          "median": 12.0,
+          "p": 27.2
+        },
+        "hospital_wall": {
+          "n": 52,
+          "median": 27.4,
+          "p": 49.5
+        }
+      },
+      {
+        "key": "19",
+        "class": "emergency",
+        "n": 106,
+        "call_answer": {
+          "n": 106,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 106,
+          "within": 94,
+          "pct": 88.7
+        },
+        "call_processing": {
+          "n": 106,
+          "median": 1.0,
+          "p": 1.8,
+          "target_n": 106,
+          "within": 53,
+          "pct": 50.0
+        },
+        "turnout": {
+          "n": 106,
+          "median": 1.0,
+          "p": 1.6,
+          "target_n": 106,
+          "within": 54,
+          "pct": 50.9
+        },
+        "travel": {
+          "n": 106,
+          "median": 6.2,
+          "p": 14.0,
+          "target_n": 106,
+          "within": 83,
+          "pct": 78.3
+        },
+        "total_response": {
+          "n": 106,
+          "median": 8.5,
+          "p": 16.3,
+          "target_n": 106,
+          "within": 91,
+          "pct": 85.8
+        },
+        "on_scene": {
+          "n": 106,
+          "median": 16.6,
+          "p": 26.9
+        },
+        "transport": {
+          "n": 76,
+          "median": 12.6,
+          "p": 28.5
+        },
+        "hospital_wall": {
+          "n": 76,
+          "median": 23.6,
+          "p": 54.4
+        }
+      },
+      {
+        "key": "19",
+        "class": "non-emergency",
+        "n": 92,
+        "call_answer": {
+          "n": 92,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 92,
+          "within": 86,
+          "pct": 93.5
+        },
+        "call_processing": {
+          "n": 92,
+          "median": 1.7,
+          "p": 3.4,
+          "target_n": 92,
+          "within": 60,
+          "pct": 65.2
+        },
+        "turnout": {
+          "n": 92,
+          "median": 1.0,
+          "p": 1.8,
+          "target_n": 92,
+          "within": 87,
+          "pct": 94.6
+        },
+        "travel": {
+          "n": 92,
+          "median": 8.2,
+          "p": 16.3,
+          "target_n": 92,
+          "within": 88,
+          "pct": 95.7
+        },
+        "total_response": {
+          "n": 92,
+          "median": 11.5,
+          "p": 20.6,
+          "target_n": 92,
+          "within": 90,
+          "pct": 97.8
+        },
+        "on_scene": {
+          "n": 92,
+          "median": 17.6,
+          "p": 26.1
+        },
+        "transport": {
+          "n": 52,
+          "median": 12.7,
+          "p": 25.0
+        },
+        "hospital_wall": {
+          "n": 52,
+          "median": 21.8,
+          "p": 43.0
+        }
+      },
+      {
+        "key": "20",
+        "class": "emergency",
+        "n": 115,
+        "call_answer": {
+          "n": 115,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 115,
+          "within": 99,
+          "pct": 86.1
+        },
+        "call_processing": {
+          "n": 115,
+          "median": 0.8,
+          "p": 1.6,
+          "target_n": 115,
+          "within": 76,
+          "pct": 66.1
+        },
+        "turnout": {
+          "n": 115,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 115,
+          "within": 61,
+          "pct": 53.0
+        },
+        "travel": {
+          "n": 115,
+          "median": 6.8,
+          "p": 15.1,
+          "target_n": 115,
+          "within": 81,
+          "pct": 70.4
+        },
+        "total_response": {
+          "n": 115,
+          "median": 9.3,
+          "p": 17.7,
+          "target_n": 115,
+          "within": 87,
+          "pct": 75.7
+        },
+        "on_scene": {
+          "n": 115,
+          "median": 16.6,
+          "p": 26.0
+        },
+        "transport": {
+          "n": 92,
+          "median": 13.7,
+          "p": 23.8
+        },
+        "hospital_wall": {
+          "n": 92,
+          "median": 20.6,
+          "p": 36.4
+        }
+      },
+      {
+        "key": "20",
+        "class": "non-emergency",
+        "n": 78,
+        "call_answer": {
+          "n": 78,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 78,
+          "within": 68,
+          "pct": 87.2
+        },
+        "call_processing": {
+          "n": 78,
+          "median": 2.0,
+          "p": 3.4,
+          "target_n": 78,
+          "within": 40,
+          "pct": 51.3
+        },
+        "turnout": {
+          "n": 78,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 78,
+          "within": 74,
+          "pct": 94.9
+        },
+        "travel": {
+          "n": 78,
+          "median": 8.1,
+          "p": 21.1,
+          "target_n": 78,
+          "within": 73,
+          "pct": 93.6
+        },
+        "total_response": {
+          "n": 78,
+          "median": 12.1,
+          "p": 24.4,
+          "target_n": 78,
+          "within": 75,
+          "pct": 96.2
+        },
+        "on_scene": {
+          "n": 78,
+          "median": 16.4,
+          "p": 28.1
+        },
+        "transport": {
+          "n": 42,
+          "median": 14.0,
+          "p": 28.3
+        },
+        "hospital_wall": {
+          "n": 42,
+          "median": 21.2,
+          "p": 36.1
+        }
+      },
+      {
+        "key": "21",
+        "class": "emergency",
+        "n": 93,
+        "call_answer": {
+          "n": 93,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 93,
+          "within": 85,
+          "pct": 91.4
+        },
+        "call_processing": {
+          "n": 93,
+          "median": 1.1,
+          "p": 1.8,
+          "target_n": 93,
+          "within": 44,
+          "pct": 47.3
+        },
+        "turnout": {
+          "n": 93,
+          "median": 0.9,
+          "p": 1.6,
+          "target_n": 93,
+          "within": 57,
+          "pct": 61.3
+        },
+        "travel": {
+          "n": 93,
+          "median": 6.6,
+          "p": 14.2,
+          "target_n": 93,
+          "within": 73,
+          "pct": 78.5
+        },
+        "total_response": {
+          "n": 93,
+          "median": 8.8,
+          "p": 17.5,
+          "target_n": 93,
+          "within": 75,
+          "pct": 80.6
+        },
+        "on_scene": {
+          "n": 93,
+          "median": 15.4,
+          "p": 22.7
+        },
+        "transport": {
+          "n": 76,
+          "median": 11.9,
+          "p": 23.8
+        },
+        "hospital_wall": {
+          "n": 76,
+          "median": 20.3,
+          "p": 38.4
+        }
+      },
+      {
+        "key": "21",
+        "class": "non-emergency",
+        "n": 85,
+        "call_answer": {
+          "n": 85,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 85,
+          "within": 82,
+          "pct": 96.5
+        },
+        "call_processing": {
+          "n": 85,
+          "median": 1.8,
+          "p": 3.1,
+          "target_n": 85,
+          "within": 51,
+          "pct": 60.0
+        },
+        "turnout": {
+          "n": 85,
+          "median": 0.9,
+          "p": 1.5,
+          "target_n": 85,
+          "within": 84,
+          "pct": 98.8
+        },
+        "travel": {
+          "n": 85,
+          "median": 7.8,
+          "p": 18.0,
+          "target_n": 85,
+          "within": 81,
+          "pct": 95.3
+        },
+        "total_response": {
+          "n": 85,
+          "median": 10.8,
+          "p": 20.8,
+          "target_n": 85,
+          "within": 83,
+          "pct": 97.6
+        },
+        "on_scene": {
+          "n": 85,
+          "median": 16.7,
+          "p": 26.5
+        },
+        "transport": {
+          "n": 38,
+          "median": 11.5,
+          "p": 31.9
+        },
+        "hospital_wall": {
+          "n": 38,
+          "median": 20.2,
+          "p": 50.3
+        }
+      },
+      {
+        "key": "22",
+        "class": "emergency",
+        "n": 65,
+        "call_answer": {
+          "n": 65,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 65,
+          "within": 57,
+          "pct": 87.7
+        },
+        "call_processing": {
+          "n": 65,
+          "median": 1.0,
+          "p": 1.9,
+          "target_n": 65,
+          "within": 31,
+          "pct": 47.7
+        },
+        "turnout": {
+          "n": 65,
+          "median": 0.9,
+          "p": 1.9,
+          "target_n": 65,
+          "within": 36,
+          "pct": 55.4
+        },
+        "travel": {
+          "n": 65,
+          "median": 7.5,
+          "p": 14.8,
+          "target_n": 65,
+          "within": 43,
+          "pct": 66.2
+        },
+        "total_response": {
+          "n": 65,
+          "median": 9.9,
+          "p": 17.5,
+          "target_n": 65,
+          "within": 50,
+          "pct": 76.9
+        },
+        "on_scene": {
+          "n": 65,
+          "median": 16.5,
+          "p": 24.2
+        },
+        "transport": {
+          "n": 49,
+          "median": 12.8,
+          "p": 24.9
+        },
+        "hospital_wall": {
+          "n": 49,
+          "median": 22.2,
+          "p": 38.4
+        }
+      },
+      {
+        "key": "22",
+        "class": "non-emergency",
+        "n": 52,
+        "call_answer": {
+          "n": 52,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 52,
+          "within": 49,
+          "pct": 94.2
+        },
+        "call_processing": {
+          "n": 52,
+          "median": 1.8,
+          "p": 3.6,
+          "target_n": 52,
+          "within": 28,
+          "pct": 53.8
+        },
+        "turnout": {
+          "n": 52,
+          "median": 1.0,
+          "p": 1.6,
+          "target_n": 52,
+          "within": 51,
+          "pct": 98.1
+        },
+        "travel": {
+          "n": 52,
+          "median": 7.0,
+          "p": 14.3,
+          "target_n": 52,
+          "within": 51,
+          "pct": 98.1
+        },
+        "total_response": {
+          "n": 52,
+          "median": 11.2,
+          "p": 18.3,
+          "target_n": 52,
+          "within": 51,
+          "pct": 98.1
+        },
+        "on_scene": {
+          "n": 52,
+          "median": 17.6,
+          "p": 28.9
+        },
+        "transport": {
+          "n": 29,
+          "median": 14.1,
+          "p": 30.7
+        },
+        "hospital_wall": {
+          "n": 29,
+          "median": 21.1,
+          "p": 36.8
+        }
+      },
+      {
+        "key": "23",
+        "class": "emergency",
+        "n": 54,
+        "call_answer": {
+          "n": 54,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 54,
+          "within": 47,
+          "pct": 87.0
+        },
+        "call_processing": {
+          "n": 54,
+          "median": 1.0,
+          "p": 2.1,
+          "target_n": 54,
+          "within": 27,
+          "pct": 50.0
+        },
+        "turnout": {
+          "n": 54,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 54,
+          "within": 30,
+          "pct": 55.6
+        },
+        "travel": {
+          "n": 54,
+          "median": 7.4,
+          "p": 15.3,
+          "target_n": 54,
+          "within": 36,
+          "pct": 66.7
+        },
+        "total_response": {
+          "n": 54,
+          "median": 10.0,
+          "p": 18.3,
+          "target_n": 54,
+          "within": 39,
+          "pct": 72.2
+        },
+        "on_scene": {
+          "n": 54,
+          "median": 14.8,
+          "p": 22.8
+        },
+        "transport": {
+          "n": 44,
+          "median": 12.6,
+          "p": 24.4
+        },
+        "hospital_wall": {
+          "n": 44,
+          "median": 23.4,
+          "p": 47.0
+        }
+      },
+      {
+        "key": "23",
+        "class": "non-emergency",
+        "n": 46,
+        "call_answer": {
+          "n": 46,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 46,
+          "within": 44,
+          "pct": 95.7
+        },
+        "call_processing": {
+          "n": 46,
+          "median": 1.9,
+          "p": 3.1,
+          "target_n": 46,
+          "within": 25,
+          "pct": 54.3
+        },
+        "turnout": {
+          "n": 46,
+          "median": 0.9,
+          "p": 1.6,
+          "target_n": 46,
+          "within": 43,
+          "pct": 93.5
+        },
+        "travel": {
+          "n": 46,
+          "median": 6.7,
+          "p": 14.5,
+          "target_n": 46,
+          "within": 44,
+          "pct": 95.7
+        },
+        "total_response": {
+          "n": 46,
+          "median": 10.0,
+          "p": 19.9,
+          "target_n": 46,
+          "within": 44,
+          "pct": 95.7
+        },
+        "on_scene": {
+          "n": 46,
+          "median": 17.2,
+          "p": 26.3
+        },
+        "transport": {
+          "n": 26,
+          "median": 14.5,
+          "p": 28.9
+        },
+        "hospital_wall": {
+          "n": 26,
+          "median": 20.6,
+          "p": 37.1
+        }
+      }
+    ],
+    "month": [
+      {
+        "key": "2026-01",
+        "class": "emergency",
+        "n": 688,
+        "call_answer": {
+          "n": 688,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 688,
+          "within": 634,
+          "pct": 92.2
+        },
+        "call_processing": {
+          "n": 688,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 688,
+          "within": 381,
+          "pct": 55.4
+        },
+        "turnout": {
+          "n": 688,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 688,
+          "within": 363,
+          "pct": 52.8
+        },
+        "travel": {
+          "n": 688,
+          "median": 6.5,
+          "p": 13.0,
+          "target_n": 688,
+          "within": 547,
+          "pct": 79.5
+        },
+        "total_response": {
+          "n": 688,
+          "median": 8.9,
+          "p": 15.2,
+          "target_n": 688,
+          "within": 582,
+          "pct": 84.6
+        },
+        "on_scene": {
+          "n": 688,
+          "median": 15.1,
+          "p": 25.2
+        },
+        "transport": {
+          "n": 564,
+          "median": 13.2,
+          "p": 28.3
+        },
+        "hospital_wall": {
+          "n": 564,
+          "median": 23.8,
+          "p": 46.4
+        }
+      },
+      {
+        "key": "2026-01",
+        "class": "non-emergency",
+        "n": 620,
+        "call_answer": {
+          "n": 620,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 620,
+          "within": 564,
+          "pct": 91.0
+        },
+        "call_processing": {
+          "n": 620,
+          "median": 1.9,
+          "p": 3.6,
+          "target_n": 620,
+          "within": 344,
+          "pct": 55.5
+        },
+        "turnout": {
+          "n": 620,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 620,
+          "within": 585,
+          "pct": 94.4
+        },
+        "travel": {
+          "n": 620,
+          "median": 7.6,
+          "p": 16.8,
+          "target_n": 620,
+          "within": 600,
+          "pct": 96.8
+        },
+        "total_response": {
+          "n": 620,
+          "median": 11.1,
+          "p": 19.8,
+          "target_n": 620,
+          "within": 607,
+          "pct": 97.9
+        },
+        "on_scene": {
+          "n": 620,
+          "median": 16.7,
+          "p": 27.4
+        },
+        "transport": {
+          "n": 334,
+          "median": 13.1,
+          "p": 26.4
+        },
+        "hospital_wall": {
+          "n": 334,
+          "median": 25.4,
+          "p": 49.0
+        }
+      },
+      {
+        "key": "2026-02",
+        "class": "emergency",
+        "n": 738,
+        "call_answer": {
+          "n": 738,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 738,
+          "within": 673,
+          "pct": 91.2
+        },
+        "call_processing": {
+          "n": 738,
+          "median": 0.9,
+          "p": 1.7,
+          "target_n": 738,
+          "within": 395,
+          "pct": 53.5
+        },
+        "turnout": {
+          "n": 738,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 738,
+          "within": 374,
+          "pct": 50.7
+        },
+        "travel": {
+          "n": 738,
+          "median": 6.5,
+          "p": 14.2,
+          "target_n": 738,
+          "within": 566,
+          "pct": 76.7
+        },
+        "total_response": {
+          "n": 738,
+          "median": 8.9,
+          "p": 17.2,
+          "target_n": 738,
+          "within": 596,
+          "pct": 80.8
+        },
+        "on_scene": {
+          "n": 738,
+          "median": 15.5,
+          "p": 26.1
+        },
+        "transport": {
+          "n": 589,
+          "median": 12.3,
+          "p": 26.3
+        },
+        "hospital_wall": {
+          "n": 589,
+          "median": 25.3,
+          "p": 48.2
+        }
+      },
+      {
+        "key": "2026-02",
+        "class": "non-emergency",
+        "n": 629,
+        "call_answer": {
+          "n": 629,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 629,
+          "within": 577,
+          "pct": 91.7
+        },
+        "call_processing": {
+          "n": 629,
+          "median": 1.8,
+          "p": 3.3,
+          "target_n": 629,
+          "within": 376,
+          "pct": 59.8
+        },
+        "turnout": {
+          "n": 629,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 629,
+          "within": 594,
+          "pct": 94.4
+        },
+        "travel": {
+          "n": 629,
+          "median": 8.0,
+          "p": 17.3,
+          "target_n": 629,
+          "within": 602,
+          "pct": 95.7
+        },
+        "total_response": {
+          "n": 629,
+          "median": 11.4,
+          "p": 20.9,
+          "target_n": 629,
+          "within": 617,
+          "pct": 98.1
+        },
+        "on_scene": {
+          "n": 629,
+          "median": 17.2,
+          "p": 26.7
+        },
+        "transport": {
+          "n": 357,
+          "median": 13.7,
+          "p": 28.6
+        },
+        "hospital_wall": {
+          "n": 357,
+          "median": 24.1,
+          "p": 47.3
+        }
+      },
+      {
+        "key": "2026-03",
+        "class": "emergency",
+        "n": 777,
+        "call_answer": {
+          "n": 777,
+          "median": 0.1,
+          "p": 0.3,
+          "target_n": 777,
+          "within": 698,
+          "pct": 89.8
+        },
+        "call_processing": {
+          "n": 777,
+          "median": 0.9,
+          "p": 1.8,
+          "target_n": 777,
+          "within": 431,
+          "pct": 55.5
+        },
+        "turnout": {
+          "n": 777,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 777,
+          "within": 401,
+          "pct": 51.6
+        },
+        "travel": {
+          "n": 777,
+          "median": 6.5,
+          "p": 16.0,
+          "target_n": 777,
+          "within": 585,
+          "pct": 75.3
+        },
+        "total_response": {
+          "n": 777,
+          "median": 9.0,
+          "p": 18.3,
+          "target_n": 777,
+          "within": 616,
+          "pct": 79.3
+        },
+        "on_scene": {
+          "n": 777,
+          "median": 16.0,
+          "p": 25.2
+        },
+        "transport": {
+          "n": 605,
+          "median": 12.8,
+          "p": 27.2
+        },
+        "hospital_wall": {
+          "n": 605,
+          "median": 24.9,
+          "p": 47.0
+        }
+      },
+      {
+        "key": "2026-03",
+        "class": "non-emergency",
+        "n": 618,
+        "call_answer": {
+          "n": 618,
+          "median": 0.1,
+          "p": 0.2,
+          "target_n": 618,
+          "within": 557,
+          "pct": 90.1
+        },
+        "call_processing": {
+          "n": 618,
+          "median": 1.8,
+          "p": 3.4,
+          "target_n": 618,
+          "within": 348,
+          "pct": 56.3
+        },
+        "turnout": {
+          "n": 618,
+          "median": 1.0,
+          "p": 1.7,
+          "target_n": 618,
+          "within": 584,
+          "pct": 94.5
+        },
+        "travel": {
+          "n": 618,
+          "median": 7.7,
+          "p": 18.2,
+          "target_n": 618,
+          "within": 594,
+          "pct": 96.1
+        },
+        "total_response": {
+          "n": 618,
+          "median": 11.1,
+          "p": 22.7,
+          "target_n": 618,
+          "within": 606,
+          "pct": 98.1
+        },
+        "on_scene": {
+          "n": 618,
+          "median": 17.2,
+          "p": 26.9
+        },
+        "transport": {
+          "n": 341,
+          "median": 12.1,
+          "p": 25.2
+        },
+        "hospital_wall": {
+          "n": 341,
+          "median": 23.3,
+          "p": 49.7
+        }
+      }
+    ]
+  },
+  "utilization": [
+    {
+      "unit": "M1",
+      "type": "ALS",
+      "stations": [
+        "Station 1"
+      ],
+      "responses": 845,
+      "cancelled": 42,
+      "duty_hours": 2016.0,
+      "busy_hours": 653.7,
+      "off_duty_hours": 0.0,
+      "uhu": 0.324,
+      "flag": false,
+      "flagged_hours": [
+        "10",
+        "11",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "hours": [
+        {
+          "hour": "00",
+          "duty_hours": 84.0,
+          "busy_hours": 19.5,
+          "uhu": 0.232,
+          "flag": false
+        },
+        {
+          "hour": "01",
+          "duty_hours": 84.0,
+          "busy_hours": 14.8,
+          "uhu": 0.177,
+          "flag": false
+        },
+        {
+          "hour": "02",
+          "duty_hours": 84.0,
+          "busy_hours": 10.0,
+          "uhu": 0.119,
+          "flag": false
+        },
+        {
+          "hour": "03",
+          "duty_hours": 84.0,
+          "busy_hours": 11.6,
+          "uhu": 0.138,
+          "flag": false
+        },
+        {
+          "hour": "04",
+          "duty_hours": 84.0,
+          "busy_hours": 12.2,
+          "uhu": 0.145,
+          "flag": false
+        },
+        {
+          "hour": "05",
+          "duty_hours": 84.0,
+          "busy_hours": 20.1,
+          "uhu": 0.239,
+          "flag": false
+        },
+        {
+          "hour": "06",
+          "duty_hours": 84.0,
+          "busy_hours": 19.3,
+          "uhu": 0.23,
+          "flag": false
+        },
+        {
+          "hour": "07",
+          "duty_hours": 84.0,
+          "busy_hours": 20.4,
+          "uhu": 0.243,
+          "flag": false
+        },
+        {
+          "hour": "08",
+          "duty_hours": 84.0,
+          "busy_hours": 28.3,
+          "uhu": 0.337,
+          "flag": false
+        },
+        {
+          "hour": "09",
+          "duty_hours": 84.0,
+          "busy_hours": 32.0,
+          "uhu": 0.381,
+          "flag": false
+        },
+        {
+          "hour": "10",
+          "duty_hours": 84.0,
+          "busy_hours": 34.5,
+          "uhu": 0.41,
+          "flag": true
+        },
+        {
+          "hour": "11",
+          "duty_hours": 84.0,
+          "busy_hours": 35.2,
+          "uhu": 0.419,
+          "flag": true
+        },
+        {
+          "hour": "12",
+          "duty_hours": 84.0,
+          "busy_hours": 32.8,
+          "uhu": 0.39,
+          "flag": false
+        },
+        {
+          "hour": "13",
+          "duty_hours": 84.0,
+          "busy_hours": 38.0,
+          "uhu": 0.453,
+          "flag": true
+        },
+        {
+          "hour": "14",
+          "duty_hours": 84.0,
+          "busy_hours": 35.5,
+          "uhu": 0.423,
+          "flag": true
+        },
+        {
+          "hour": "15",
+          "duty_hours": 84.0,
+          "busy_hours": 39.0,
+          "uhu": 0.464,
+          "flag": true
+        },
+        {
+          "hour": "16",
+          "duty_hours": 84.0,
+          "busy_hours": 38.8,
+          "uhu": 0.462,
+          "flag": true
+        },
+        {
+          "hour": "17",
+          "duty_hours": 84.0,
+          "busy_hours": 35.4,
+          "uhu": 0.421,
+          "flag": true
+        },
+        {
+          "hour": "18",
+          "duty_hours": 84.0,
+          "busy_hours": 36.1,
+          "uhu": 0.43,
+          "flag": true
+        },
+        {
+          "hour": "19",
+          "duty_hours": 84.0,
+          "busy_hours": 36.6,
+          "uhu": 0.436,
+          "flag": true
+        },
+        {
+          "hour": "20",
+          "duty_hours": 84.0,
+          "busy_hours": 28.5,
+          "uhu": 0.339,
+          "flag": false
+        },
+        {
+          "hour": "21",
+          "duty_hours": 84.0,
+          "busy_hours": 29.8,
+          "uhu": 0.354,
+          "flag": false
+        },
+        {
+          "hour": "22",
+          "duty_hours": 84.0,
+          "busy_hours": 26.1,
+          "uhu": 0.311,
+          "flag": false
+        },
+        {
+          "hour": "23",
+          "duty_hours": 84.0,
+          "busy_hours": 19.4,
+          "uhu": 0.231,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "unit": "M2",
+      "type": "ALS",
+      "stations": [
+        "Station 1"
+      ],
+      "responses": 306,
+      "cancelled": 9,
+      "duty_hours": 1008.0,
+      "busy_hours": 232.4,
+      "off_duty_hours": 8.2,
+      "uhu": 0.231,
+      "flag": false,
+      "flagged_hours": [],
+      "hours": [
+        {
+          "hour": "00",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "01",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "02",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "03",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "04",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "05",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "06",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "07",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "08",
+          "duty_hours": 84.0,
+          "busy_hours": 6.8,
+          "uhu": 0.081,
+          "flag": false
+        },
+        {
+          "hour": "09",
+          "duty_hours": 84.0,
+          "busy_hours": 12.5,
+          "uhu": 0.148,
+          "flag": false
+        },
+        {
+          "hour": "10",
+          "duty_hours": 84.0,
+          "busy_hours": 17.2,
+          "uhu": 0.205,
+          "flag": false
+        },
+        {
+          "hour": "11",
+          "duty_hours": 84.0,
+          "busy_hours": 21.3,
+          "uhu": 0.253,
+          "flag": false
+        },
+        {
+          "hour": "12",
+          "duty_hours": 84.0,
+          "busy_hours": 15.5,
+          "uhu": 0.184,
+          "flag": false
+        },
+        {
+          "hour": "13",
+          "duty_hours": 84.0,
+          "busy_hours": 25.0,
+          "uhu": 0.298,
+          "flag": false
+        },
+        {
+          "hour": "14",
+          "duty_hours": 84.0,
+          "busy_hours": 22.0,
+          "uhu": 0.262,
+          "flag": false
+        },
+        {
+          "hour": "15",
+          "duty_hours": 84.0,
+          "busy_hours": 20.4,
+          "uhu": 0.242,
+          "flag": false
+        },
+        {
+          "hour": "16",
+          "duty_hours": 84.0,
+          "busy_hours": 26.5,
+          "uhu": 0.315,
+          "flag": false
+        },
+        {
+          "hour": "17",
+          "duty_hours": 84.0,
+          "busy_hours": 23.9,
+          "uhu": 0.285,
+          "flag": false
+        },
+        {
+          "hour": "18",
+          "duty_hours": 84.0,
+          "busy_hours": 21.7,
+          "uhu": 0.259,
+          "flag": false
+        },
+        {
+          "hour": "19",
+          "duty_hours": 84.0,
+          "busy_hours": 19.6,
+          "uhu": 0.234,
+          "flag": false
+        },
+        {
+          "hour": "20",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "21",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "22",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "23",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "unit": "M3",
+      "type": "ALS",
+      "stations": [
+        "Station 2"
+      ],
+      "responses": 795,
+      "cancelled": 41,
+      "duty_hours": 2016.0,
+      "busy_hours": 605.9,
+      "off_duty_hours": 0.0,
+      "uhu": 0.301,
+      "flag": false,
+      "flagged_hours": [
+        "09",
+        "13",
+        "16"
+      ],
+      "hours": [
+        {
+          "hour": "00",
+          "duty_hours": 84.0,
+          "busy_hours": 17.5,
+          "uhu": 0.208,
+          "flag": false
+        },
+        {
+          "hour": "01",
+          "duty_hours": 84.0,
+          "busy_hours": 14.1,
+          "uhu": 0.168,
+          "flag": false
+        },
+        {
+          "hour": "02",
+          "duty_hours": 84.0,
+          "busy_hours": 16.8,
+          "uhu": 0.199,
+          "flag": false
+        },
+        {
+          "hour": "03",
+          "duty_hours": 84.0,
+          "busy_hours": 10.9,
+          "uhu": 0.13,
+          "flag": false
+        },
+        {
+          "hour": "04",
+          "duty_hours": 84.0,
+          "busy_hours": 14.0,
+          "uhu": 0.166,
+          "flag": false
+        },
+        {
+          "hour": "05",
+          "duty_hours": 84.0,
+          "busy_hours": 16.3,
+          "uhu": 0.195,
+          "flag": false
+        },
+        {
+          "hour": "06",
+          "duty_hours": 84.0,
+          "busy_hours": 17.6,
+          "uhu": 0.209,
+          "flag": false
+        },
+        {
+          "hour": "07",
+          "duty_hours": 84.0,
+          "busy_hours": 23.3,
+          "uhu": 0.278,
+          "flag": false
+        },
+        {
+          "hour": "08",
+          "duty_hours": 84.0,
+          "busy_hours": 26.1,
+          "uhu": 0.311,
+          "flag": false
+        },
+        {
+          "hour": "09",
+          "duty_hours": 84.0,
+          "busy_hours": 37.8,
+          "uhu": 0.449,
+          "flag": true
+        },
+        {
+          "hour": "10",
+          "duty_hours": 84.0,
+          "busy_hours": 28.0,
+          "uhu": 0.333,
+          "flag": false
+        },
+        {
+          "hour": "11",
+          "duty_hours": 84.0,
+          "busy_hours": 28.1,
+          "uhu": 0.334,
+          "flag": false
+        },
+        {
+          "hour": "12",
+          "duty_hours": 84.0,
+          "busy_hours": 29.6,
+          "uhu": 0.353,
+          "flag": false
+        },
+        {
+          "hour": "13",
+          "duty_hours": 84.0,
+          "busy_hours": 34.2,
+          "uhu": 0.407,
+          "flag": true
+        },
+        {
+          "hour": "14",
+          "duty_hours": 84.0,
+          "busy_hours": 30.5,
+          "uhu": 0.363,
+          "flag": false
+        },
+        {
+          "hour": "15",
+          "duty_hours": 84.0,
+          "busy_hours": 32.0,
+          "uhu": 0.381,
+          "flag": false
+        },
+        {
+          "hour": "16",
+          "duty_hours": 84.0,
+          "busy_hours": 38.8,
+          "uhu": 0.461,
+          "flag": true
+        },
+        {
+          "hour": "17",
+          "duty_hours": 84.0,
+          "busy_hours": 32.6,
+          "uhu": 0.388,
+          "flag": false
+        },
+        {
+          "hour": "18",
+          "duty_hours": 84.0,
+          "busy_hours": 31.1,
+          "uhu": 0.37,
+          "flag": false
+        },
+        {
+          "hour": "19",
+          "duty_hours": 84.0,
+          "busy_hours": 27.2,
+          "uhu": 0.324,
+          "flag": false
+        },
+        {
+          "hour": "20",
+          "duty_hours": 84.0,
+          "busy_hours": 28.6,
+          "uhu": 0.341,
+          "flag": false
+        },
+        {
+          "hour": "21",
+          "duty_hours": 84.0,
+          "busy_hours": 30.3,
+          "uhu": 0.36,
+          "flag": false
+        },
+        {
+          "hour": "22",
+          "duty_hours": 84.0,
+          "busy_hours": 22.3,
+          "uhu": 0.265,
+          "flag": false
+        },
+        {
+          "hour": "23",
+          "duty_hours": 84.0,
+          "busy_hours": 18.4,
+          "uhu": 0.219,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "unit": "M4",
+      "type": "BLS",
+      "stations": [
+        "Station 2"
+      ],
+      "responses": 367,
+      "cancelled": 11,
+      "duty_hours": 2016.0,
+      "busy_hours": 279.4,
+      "off_duty_hours": 0.0,
+      "uhu": 0.139,
+      "flag": false,
+      "flagged_hours": [],
+      "hours": [
+        {
+          "hour": "00",
+          "duty_hours": 84.0,
+          "busy_hours": 10.1,
+          "uhu": 0.12,
+          "flag": false
+        },
+        {
+          "hour": "01",
+          "duty_hours": 84.0,
+          "busy_hours": 3.9,
+          "uhu": 0.046,
+          "flag": false
+        },
+        {
+          "hour": "02",
+          "duty_hours": 84.0,
+          "busy_hours": 2.3,
+          "uhu": 0.027,
+          "flag": false
+        },
+        {
+          "hour": "03",
+          "duty_hours": 84.0,
+          "busy_hours": 0.2,
+          "uhu": 0.002,
+          "flag": false
+        },
+        {
+          "hour": "04",
+          "duty_hours": 84.0,
+          "busy_hours": 2.7,
+          "uhu": 0.032,
+          "flag": false
+        },
+        {
+          "hour": "05",
+          "duty_hours": 84.0,
+          "busy_hours": 4.2,
+          "uhu": 0.05,
+          "flag": false
+        },
+        {
+          "hour": "06",
+          "duty_hours": 84.0,
+          "busy_hours": 4.7,
+          "uhu": 0.057,
+          "flag": false
+        },
+        {
+          "hour": "07",
+          "duty_hours": 84.0,
+          "busy_hours": 10.0,
+          "uhu": 0.119,
+          "flag": false
+        },
+        {
+          "hour": "08",
+          "duty_hours": 84.0,
+          "busy_hours": 14.4,
+          "uhu": 0.171,
+          "flag": false
+        },
+        {
+          "hour": "09",
+          "duty_hours": 84.0,
+          "busy_hours": 14.8,
+          "uhu": 0.176,
+          "flag": false
+        },
+        {
+          "hour": "10",
+          "duty_hours": 84.0,
+          "busy_hours": 15.1,
+          "uhu": 0.18,
+          "flag": false
+        },
+        {
+          "hour": "11",
+          "duty_hours": 84.0,
+          "busy_hours": 9.8,
+          "uhu": 0.116,
+          "flag": false
+        },
+        {
+          "hour": "12",
+          "duty_hours": 84.0,
+          "busy_hours": 11.0,
+          "uhu": 0.131,
+          "flag": false
+        },
+        {
+          "hour": "13",
+          "duty_hours": 84.0,
+          "busy_hours": 14.8,
+          "uhu": 0.176,
+          "flag": false
+        },
+        {
+          "hour": "14",
+          "duty_hours": 84.0,
+          "busy_hours": 20.0,
+          "uhu": 0.238,
+          "flag": false
+        },
+        {
+          "hour": "15",
+          "duty_hours": 84.0,
+          "busy_hours": 15.5,
+          "uhu": 0.185,
+          "flag": false
+        },
+        {
+          "hour": "16",
+          "duty_hours": 84.0,
+          "busy_hours": 21.6,
+          "uhu": 0.257,
+          "flag": false
+        },
+        {
+          "hour": "17",
+          "duty_hours": 84.0,
+          "busy_hours": 20.1,
+          "uhu": 0.24,
+          "flag": false
+        },
+        {
+          "hour": "18",
+          "duty_hours": 84.0,
+          "busy_hours": 18.1,
+          "uhu": 0.215,
+          "flag": false
+        },
+        {
+          "hour": "19",
+          "duty_hours": 84.0,
+          "busy_hours": 20.2,
+          "uhu": 0.24,
+          "flag": false
+        },
+        {
+          "hour": "20",
+          "duty_hours": 84.0,
+          "busy_hours": 14.9,
+          "uhu": 0.177,
+          "flag": false
+        },
+        {
+          "hour": "21",
+          "duty_hours": 84.0,
+          "busy_hours": 12.9,
+          "uhu": 0.153,
+          "flag": false
+        },
+        {
+          "hour": "22",
+          "duty_hours": 84.0,
+          "busy_hours": 11.4,
+          "uhu": 0.136,
+          "flag": false
+        },
+        {
+          "hour": "23",
+          "duty_hours": 84.0,
+          "busy_hours": 7.0,
+          "uhu": 0.083,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "unit": "M5",
+      "type": "ALS",
+      "stations": [
+        "Station 3"
+      ],
+      "responses": 541,
+      "cancelled": 24,
+      "duty_hours": 2016.0,
+      "busy_hours": 475.8,
+      "off_duty_hours": 0.0,
+      "uhu": 0.236,
+      "flag": false,
+      "flagged_hours": [
+        "13"
+      ],
+      "hours": [
+        {
+          "hour": "00",
+          "duty_hours": 84.0,
+          "busy_hours": 10.1,
+          "uhu": 0.12,
+          "flag": false
+        },
+        {
+          "hour": "01",
+          "duty_hours": 84.0,
+          "busy_hours": 5.7,
+          "uhu": 0.068,
+          "flag": false
+        },
+        {
+          "hour": "02",
+          "duty_hours": 84.0,
+          "busy_hours": 2.9,
+          "uhu": 0.034,
+          "flag": false
+        },
+        {
+          "hour": "03",
+          "duty_hours": 84.0,
+          "busy_hours": 4.7,
+          "uhu": 0.057,
+          "flag": false
+        },
+        {
+          "hour": "04",
+          "duty_hours": 84.0,
+          "busy_hours": 8.8,
+          "uhu": 0.105,
+          "flag": false
+        },
+        {
+          "hour": "05",
+          "duty_hours": 84.0,
+          "busy_hours": 12.0,
+          "uhu": 0.143,
+          "flag": false
+        },
+        {
+          "hour": "06",
+          "duty_hours": 84.0,
+          "busy_hours": 13.2,
+          "uhu": 0.157,
+          "flag": false
+        },
+        {
+          "hour": "07",
+          "duty_hours": 84.0,
+          "busy_hours": 16.4,
+          "uhu": 0.195,
+          "flag": false
+        },
+        {
+          "hour": "08",
+          "duty_hours": 84.0,
+          "busy_hours": 19.8,
+          "uhu": 0.236,
+          "flag": false
+        },
+        {
+          "hour": "09",
+          "duty_hours": 84.0,
+          "busy_hours": 19.2,
+          "uhu": 0.228,
+          "flag": false
+        },
+        {
+          "hour": "10",
+          "duty_hours": 84.0,
+          "busy_hours": 23.7,
+          "uhu": 0.282,
+          "flag": false
+        },
+        {
+          "hour": "11",
+          "duty_hours": 84.0,
+          "busy_hours": 26.2,
+          "uhu": 0.312,
+          "flag": false
+        },
+        {
+          "hour": "12",
+          "duty_hours": 84.0,
+          "busy_hours": 27.1,
+          "uhu": 0.323,
+          "flag": false
+        },
+        {
+          "hour": "13",
+          "duty_hours": 84.0,
+          "busy_hours": 34.4,
+          "uhu": 0.41,
+          "flag": true
+        },
+        {
+          "hour": "14",
+          "duty_hours": 84.0,
+          "busy_hours": 28.5,
+          "uhu": 0.339,
+          "flag": false
+        },
+        {
+          "hour": "15",
+          "duty_hours": 84.0,
+          "busy_hours": 32.1,
+          "uhu": 0.382,
+          "flag": false
+        },
+        {
+          "hour": "16",
+          "duty_hours": 84.0,
+          "busy_hours": 30.9,
+          "uhu": 0.368,
+          "flag": false
+        },
+        {
+          "hour": "17",
+          "duty_hours": 84.0,
+          "busy_hours": 22.4,
+          "uhu": 0.266,
+          "flag": false
+        },
+        {
+          "hour": "18",
+          "duty_hours": 84.0,
+          "busy_hours": 28.2,
+          "uhu": 0.335,
+          "flag": false
+        },
+        {
+          "hour": "19",
+          "duty_hours": 84.0,
+          "busy_hours": 26.7,
+          "uhu": 0.317,
+          "flag": false
+        },
+        {
+          "hour": "20",
+          "duty_hours": 84.0,
+          "busy_hours": 22.5,
+          "uhu": 0.268,
+          "flag": false
+        },
+        {
+          "hour": "21",
+          "duty_hours": 84.0,
+          "busy_hours": 26.2,
+          "uhu": 0.311,
+          "flag": false
+        },
+        {
+          "hour": "22",
+          "duty_hours": 84.0,
+          "busy_hours": 19.3,
+          "uhu": 0.23,
+          "flag": false
+        },
+        {
+          "hour": "23",
+          "duty_hours": 84.0,
+          "busy_hours": 14.8,
+          "uhu": 0.176,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "unit": "M6",
+      "type": "BLS",
+      "stations": [
+        "Station 4"
+      ],
+      "responses": 618,
+      "cancelled": 29,
+      "duty_hours": 2016.0,
+      "busy_hours": 608.3,
+      "off_duty_hours": 0.0,
+      "uhu": 0.302,
+      "flag": false,
+      "flagged_hours": [
+        "13",
+        "14",
+        "15",
+        "16",
+        "18"
+      ],
+      "hours": [
+        {
+          "hour": "00",
+          "duty_hours": 84.0,
+          "busy_hours": 10.6,
+          "uhu": 0.126,
+          "flag": false
+        },
+        {
+          "hour": "01",
+          "duty_hours": 84.0,
+          "busy_hours": 12.8,
+          "uhu": 0.152,
+          "flag": false
+        },
+        {
+          "hour": "02",
+          "duty_hours": 84.0,
+          "busy_hours": 14.8,
+          "uhu": 0.177,
+          "flag": false
+        },
+        {
+          "hour": "03",
+          "duty_hours": 84.0,
+          "busy_hours": 11.3,
+          "uhu": 0.135,
+          "flag": false
+        },
+        {
+          "hour": "04",
+          "duty_hours": 84.0,
+          "busy_hours": 11.7,
+          "uhu": 0.14,
+          "flag": false
+        },
+        {
+          "hour": "05",
+          "duty_hours": 84.0,
+          "busy_hours": 12.9,
+          "uhu": 0.154,
+          "flag": false
+        },
+        {
+          "hour": "06",
+          "duty_hours": 84.0,
+          "busy_hours": 18.3,
+          "uhu": 0.218,
+          "flag": false
+        },
+        {
+          "hour": "07",
+          "duty_hours": 84.0,
+          "busy_hours": 29.1,
+          "uhu": 0.346,
+          "flag": false
+        },
+        {
+          "hour": "08",
+          "duty_hours": 84.0,
+          "busy_hours": 29.0,
+          "uhu": 0.345,
+          "flag": false
+        },
+        {
+          "hour": "09",
+          "duty_hours": 84.0,
+          "busy_hours": 32.2,
+          "uhu": 0.383,
+          "flag": false
+        },
+        {
+          "hour": "10",
+          "duty_hours": 84.0,
+          "busy_hours": 26.7,
+          "uhu": 0.318,
+          "flag": false
+        },
+        {
+          "hour": "11",
+          "duty_hours": 84.0,
+          "busy_hours": 30.0,
+          "uhu": 0.357,
+          "flag": false
+        },
+        {
+          "hour": "12",
+          "duty_hours": 84.0,
+          "busy_hours": 32.7,
+          "uhu": 0.39,
+          "flag": false
+        },
+        {
+          "hour": "13",
+          "duty_hours": 84.0,
+          "busy_hours": 37.0,
+          "uhu": 0.441,
+          "flag": true
+        },
+        {
+          "hour": "14",
+          "duty_hours": 84.0,
+          "busy_hours": 39.2,
+          "uhu": 0.467,
+          "flag": true
+        },
+        {
+          "hour": "15",
+          "duty_hours": 84.0,
+          "busy_hours": 35.7,
+          "uhu": 0.425,
+          "flag": true
+        },
+        {
+          "hour": "16",
+          "duty_hours": 84.0,
+          "busy_hours": 33.7,
+          "uhu": 0.402,
+          "flag": true
+        },
+        {
+          "hour": "17",
+          "duty_hours": 84.0,
+          "busy_hours": 32.4,
+          "uhu": 0.386,
+          "flag": false
+        },
+        {
+          "hour": "18",
+          "duty_hours": 84.0,
+          "busy_hours": 34.0,
+          "uhu": 0.405,
+          "flag": true
+        },
+        {
+          "hour": "19",
+          "duty_hours": 84.0,
+          "busy_hours": 30.7,
+          "uhu": 0.365,
+          "flag": false
+        },
+        {
+          "hour": "20",
+          "duty_hours": 84.0,
+          "busy_hours": 25.9,
+          "uhu": 0.309,
+          "flag": false
+        },
+        {
+          "hour": "21",
+          "duty_hours": 84.0,
+          "busy_hours": 30.3,
+          "uhu": 0.36,
+          "flag": false
+        },
+        {
+          "hour": "22",
+          "duty_hours": 84.0,
+          "busy_hours": 19.7,
+          "uhu": 0.234,
+          "flag": false
+        },
+        {
+          "hour": "23",
+          "duty_hours": 84.0,
+          "busy_hours": 17.5,
+          "uhu": 0.208,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "unit": "M7",
+      "type": "ALS",
+      "stations": [
+        "Station 6",
+        "Station 3"
+      ],
+      "responses": 348,
+      "cancelled": 21,
+      "duty_hours": 2016.0,
+      "busy_hours": 325.5,
+      "off_duty_hours": 0.0,
+      "uhu": 0.161,
+      "flag": false,
+      "flagged_hours": [],
+      "hours": [
+        {
+          "hour": "00",
+          "duty_hours": 84.0,
+          "busy_hours": 8.6,
+          "uhu": 0.102,
+          "flag": false
+        },
+        {
+          "hour": "01",
+          "duty_hours": 84.0,
+          "busy_hours": 6.9,
+          "uhu": 0.082,
+          "flag": false
+        },
+        {
+          "hour": "02",
+          "duty_hours": 84.0,
+          "busy_hours": 4.6,
+          "uhu": 0.055,
+          "flag": false
+        },
+        {
+          "hour": "03",
+          "duty_hours": 84.0,
+          "busy_hours": 4.2,
+          "uhu": 0.05,
+          "flag": false
+        },
+        {
+          "hour": "04",
+          "duty_hours": 84.0,
+          "busy_hours": 4.4,
+          "uhu": 0.052,
+          "flag": false
+        },
+        {
+          "hour": "05",
+          "duty_hours": 84.0,
+          "busy_hours": 6.4,
+          "uhu": 0.076,
+          "flag": false
+        },
+        {
+          "hour": "06",
+          "duty_hours": 84.0,
+          "busy_hours": 6.5,
+          "uhu": 0.078,
+          "flag": false
+        },
+        {
+          "hour": "07",
+          "duty_hours": 84.0,
+          "busy_hours": 6.7,
+          "uhu": 0.08,
+          "flag": false
+        },
+        {
+          "hour": "08",
+          "duty_hours": 84.0,
+          "busy_hours": 12.5,
+          "uhu": 0.149,
+          "flag": false
+        },
+        {
+          "hour": "09",
+          "duty_hours": 84.0,
+          "busy_hours": 15.5,
+          "uhu": 0.184,
+          "flag": false
+        },
+        {
+          "hour": "10",
+          "duty_hours": 84.0,
+          "busy_hours": 22.1,
+          "uhu": 0.263,
+          "flag": false
+        },
+        {
+          "hour": "11",
+          "duty_hours": 84.0,
+          "busy_hours": 23.3,
+          "uhu": 0.278,
+          "flag": false
+        },
+        {
+          "hour": "12",
+          "duty_hours": 84.0,
+          "busy_hours": 22.1,
+          "uhu": 0.263,
+          "flag": false
+        },
+        {
+          "hour": "13",
+          "duty_hours": 84.0,
+          "busy_hours": 22.2,
+          "uhu": 0.264,
+          "flag": false
+        },
+        {
+          "hour": "14",
+          "duty_hours": 84.0,
+          "busy_hours": 16.9,
+          "uhu": 0.202,
+          "flag": false
+        },
+        {
+          "hour": "15",
+          "duty_hours": 84.0,
+          "busy_hours": 19.5,
+          "uhu": 0.233,
+          "flag": false
+        },
+        {
+          "hour": "16",
+          "duty_hours": 84.0,
+          "busy_hours": 18.9,
+          "uhu": 0.225,
+          "flag": false
+        },
+        {
+          "hour": "17",
+          "duty_hours": 84.0,
+          "busy_hours": 18.0,
+          "uhu": 0.215,
+          "flag": false
+        },
+        {
+          "hour": "18",
+          "duty_hours": 84.0,
+          "busy_hours": 16.5,
+          "uhu": 0.196,
+          "flag": false
+        },
+        {
+          "hour": "19",
+          "duty_hours": 84.0,
+          "busy_hours": 21.5,
+          "uhu": 0.256,
+          "flag": false
+        },
+        {
+          "hour": "20",
+          "duty_hours": 84.0,
+          "busy_hours": 17.8,
+          "uhu": 0.212,
+          "flag": false
+        },
+        {
+          "hour": "21",
+          "duty_hours": 84.0,
+          "busy_hours": 13.0,
+          "uhu": 0.155,
+          "flag": false
+        },
+        {
+          "hour": "22",
+          "duty_hours": 84.0,
+          "busy_hours": 9.5,
+          "uhu": 0.113,
+          "flag": false
+        },
+        {
+          "hour": "23",
+          "duty_hours": 84.0,
+          "busy_hours": 7.7,
+          "uhu": 0.092,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "unit": "M8",
+      "type": "ALS",
+      "stations": [
+        "Station 5"
+      ],
+      "responses": 346,
+      "cancelled": 22,
+      "duty_hours": 2016.0,
+      "busy_hours": 369.0,
+      "off_duty_hours": 0.0,
+      "uhu": 0.183,
+      "flag": false,
+      "flagged_hours": [],
+      "hours": [
+        {
+          "hour": "00",
+          "duty_hours": 84.0,
+          "busy_hours": 8.6,
+          "uhu": 0.102,
+          "flag": false
+        },
+        {
+          "hour": "01",
+          "duty_hours": 84.0,
+          "busy_hours": 7.3,
+          "uhu": 0.087,
+          "flag": false
+        },
+        {
+          "hour": "02",
+          "duty_hours": 84.0,
+          "busy_hours": 6.4,
+          "uhu": 0.076,
+          "flag": false
+        },
+        {
+          "hour": "03",
+          "duty_hours": 84.0,
+          "busy_hours": 6.0,
+          "uhu": 0.072,
+          "flag": false
+        },
+        {
+          "hour": "04",
+          "duty_hours": 84.0,
+          "busy_hours": 4.7,
+          "uhu": 0.056,
+          "flag": false
+        },
+        {
+          "hour": "05",
+          "duty_hours": 84.0,
+          "busy_hours": 4.1,
+          "uhu": 0.049,
+          "flag": false
+        },
+        {
+          "hour": "06",
+          "duty_hours": 84.0,
+          "busy_hours": 8.4,
+          "uhu": 0.1,
+          "flag": false
+        },
+        {
+          "hour": "07",
+          "duty_hours": 84.0,
+          "busy_hours": 14.7,
+          "uhu": 0.175,
+          "flag": false
+        },
+        {
+          "hour": "08",
+          "duty_hours": 84.0,
+          "busy_hours": 18.3,
+          "uhu": 0.218,
+          "flag": false
+        },
+        {
+          "hour": "09",
+          "duty_hours": 84.0,
+          "busy_hours": 18.3,
+          "uhu": 0.218,
+          "flag": false
+        },
+        {
+          "hour": "10",
+          "duty_hours": 84.0,
+          "busy_hours": 17.7,
+          "uhu": 0.211,
+          "flag": false
+        },
+        {
+          "hour": "11",
+          "duty_hours": 84.0,
+          "busy_hours": 20.7,
+          "uhu": 0.247,
+          "flag": false
+        },
+        {
+          "hour": "12",
+          "duty_hours": 84.0,
+          "busy_hours": 27.7,
+          "uhu": 0.33,
+          "flag": false
+        },
+        {
+          "hour": "13",
+          "duty_hours": 84.0,
+          "busy_hours": 22.3,
+          "uhu": 0.266,
+          "flag": false
+        },
+        {
+          "hour": "14",
+          "duty_hours": 84.0,
+          "busy_hours": 16.1,
+          "uhu": 0.192,
+          "flag": false
+        },
+        {
+          "hour": "15",
+          "duty_hours": 84.0,
+          "busy_hours": 20.2,
+          "uhu": 0.241,
+          "flag": false
+        },
+        {
+          "hour": "16",
+          "duty_hours": 84.0,
+          "busy_hours": 18.8,
+          "uhu": 0.224,
+          "flag": false
+        },
+        {
+          "hour": "17",
+          "duty_hours": 84.0,
+          "busy_hours": 22.7,
+          "uhu": 0.271,
+          "flag": false
+        },
+        {
+          "hour": "18",
+          "duty_hours": 84.0,
+          "busy_hours": 27.0,
+          "uhu": 0.322,
+          "flag": false
+        },
+        {
+          "hour": "19",
+          "duty_hours": 84.0,
+          "busy_hours": 18.6,
+          "uhu": 0.222,
+          "flag": false
+        },
+        {
+          "hour": "20",
+          "duty_hours": 84.0,
+          "busy_hours": 16.1,
+          "uhu": 0.191,
+          "flag": false
+        },
+        {
+          "hour": "21",
+          "duty_hours": 84.0,
+          "busy_hours": 20.5,
+          "uhu": 0.244,
+          "flag": false
+        },
+        {
+          "hour": "22",
+          "duty_hours": 84.0,
+          "busy_hours": 14.1,
+          "uhu": 0.167,
+          "flag": false
+        },
+        {
+          "hour": "23",
+          "duty_hours": 84.0,
+          "busy_hours": 9.7,
+          "uhu": 0.115,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "unit": "M9",
+      "type": "BLS",
+      "stations": [
+        "Station 7"
+      ],
+      "responses": 317,
+      "cancelled": 14,
+      "duty_hours": 2016.0,
+      "busy_hours": 332.0,
+      "off_duty_hours": 0.0,
+      "uhu": 0.165,
+      "flag": false,
+      "flagged_hours": [],
+      "hours": [
+        {
+          "hour": "00",
+          "duty_hours": 84.0,
+          "busy_hours": 5.1,
+          "uhu": 0.061,
+          "flag": false
+        },
+        {
+          "hour": "01",
+          "duty_hours": 84.0,
+          "busy_hours": 5.3,
+          "uhu": 0.063,
+          "flag": false
+        },
+        {
+          "hour": "02",
+          "duty_hours": 84.0,
+          "busy_hours": 7.4,
+          "uhu": 0.088,
+          "flag": false
+        },
+        {
+          "hour": "03",
+          "duty_hours": 84.0,
+          "busy_hours": 5.7,
+          "uhu": 0.067,
+          "flag": false
+        },
+        {
+          "hour": "04",
+          "duty_hours": 84.0,
+          "busy_hours": 3.0,
+          "uhu": 0.036,
+          "flag": false
+        },
+        {
+          "hour": "05",
+          "duty_hours": 84.0,
+          "busy_hours": 2.6,
+          "uhu": 0.031,
+          "flag": false
+        },
+        {
+          "hour": "06",
+          "duty_hours": 84.0,
+          "busy_hours": 8.1,
+          "uhu": 0.096,
+          "flag": false
+        },
+        {
+          "hour": "07",
+          "duty_hours": 84.0,
+          "busy_hours": 11.3,
+          "uhu": 0.135,
+          "flag": false
+        },
+        {
+          "hour": "08",
+          "duty_hours": 84.0,
+          "busy_hours": 11.4,
+          "uhu": 0.136,
+          "flag": false
+        },
+        {
+          "hour": "09",
+          "duty_hours": 84.0,
+          "busy_hours": 18.7,
+          "uhu": 0.223,
+          "flag": false
+        },
+        {
+          "hour": "10",
+          "duty_hours": 84.0,
+          "busy_hours": 20.5,
+          "uhu": 0.244,
+          "flag": false
+        },
+        {
+          "hour": "11",
+          "duty_hours": 84.0,
+          "busy_hours": 20.0,
+          "uhu": 0.238,
+          "flag": false
+        },
+        {
+          "hour": "12",
+          "duty_hours": 84.0,
+          "busy_hours": 21.5,
+          "uhu": 0.255,
+          "flag": false
+        },
+        {
+          "hour": "13",
+          "duty_hours": 84.0,
+          "busy_hours": 20.7,
+          "uhu": 0.246,
+          "flag": false
+        },
+        {
+          "hour": "14",
+          "duty_hours": 84.0,
+          "busy_hours": 18.1,
+          "uhu": 0.215,
+          "flag": false
+        },
+        {
+          "hour": "15",
+          "duty_hours": 84.0,
+          "busy_hours": 16.8,
+          "uhu": 0.2,
+          "flag": false
+        },
+        {
+          "hour": "16",
+          "duty_hours": 84.0,
+          "busy_hours": 21.3,
+          "uhu": 0.254,
+          "flag": false
+        },
+        {
+          "hour": "17",
+          "duty_hours": 84.0,
+          "busy_hours": 26.7,
+          "uhu": 0.318,
+          "flag": false
+        },
+        {
+          "hour": "18",
+          "duty_hours": 84.0,
+          "busy_hours": 21.7,
+          "uhu": 0.259,
+          "flag": false
+        },
+        {
+          "hour": "19",
+          "duty_hours": 84.0,
+          "busy_hours": 18.6,
+          "uhu": 0.222,
+          "flag": false
+        },
+        {
+          "hour": "20",
+          "duty_hours": 84.0,
+          "busy_hours": 15.2,
+          "uhu": 0.181,
+          "flag": false
+        },
+        {
+          "hour": "21",
+          "duty_hours": 84.0,
+          "busy_hours": 13.7,
+          "uhu": 0.163,
+          "flag": false
+        },
+        {
+          "hour": "22",
+          "duty_hours": 84.0,
+          "busy_hours": 10.2,
+          "uhu": 0.121,
+          "flag": false
+        },
+        {
+          "hour": "23",
+          "duty_hours": 84.0,
+          "busy_hours": 8.5,
+          "uhu": 0.101,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "unit": "M10",
+      "type": "BLS",
+      "stations": [
+        "Station 4"
+      ],
+      "responses": 224,
+      "cancelled": 10,
+      "duty_hours": 1008.0,
+      "busy_hours": 186.7,
+      "off_duty_hours": 4.5,
+      "uhu": 0.185,
+      "flag": false,
+      "flagged_hours": [],
+      "hours": [
+        {
+          "hour": "00",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "01",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "02",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "03",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "04",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "05",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "06",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "07",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "08",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "09",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "10",
+          "duty_hours": 84.0,
+          "busy_hours": 8.4,
+          "uhu": 0.1,
+          "flag": false
+        },
+        {
+          "hour": "11",
+          "duty_hours": 84.0,
+          "busy_hours": 15.8,
+          "uhu": 0.188,
+          "flag": false
+        },
+        {
+          "hour": "12",
+          "duty_hours": 84.0,
+          "busy_hours": 18.5,
+          "uhu": 0.22,
+          "flag": false
+        },
+        {
+          "hour": "13",
+          "duty_hours": 84.0,
+          "busy_hours": 18.3,
+          "uhu": 0.218,
+          "flag": false
+        },
+        {
+          "hour": "14",
+          "duty_hours": 84.0,
+          "busy_hours": 23.5,
+          "uhu": 0.279,
+          "flag": false
+        },
+        {
+          "hour": "15",
+          "duty_hours": 84.0,
+          "busy_hours": 19.7,
+          "uhu": 0.235,
+          "flag": false
+        },
+        {
+          "hour": "16",
+          "duty_hours": 84.0,
+          "busy_hours": 18.0,
+          "uhu": 0.214,
+          "flag": false
+        },
+        {
+          "hour": "17",
+          "duty_hours": 84.0,
+          "busy_hours": 15.3,
+          "uhu": 0.182,
+          "flag": false
+        },
+        {
+          "hour": "18",
+          "duty_hours": 84.0,
+          "busy_hours": 16.3,
+          "uhu": 0.194,
+          "flag": false
+        },
+        {
+          "hour": "19",
+          "duty_hours": 84.0,
+          "busy_hours": 10.4,
+          "uhu": 0.124,
+          "flag": false
+        },
+        {
+          "hour": "20",
+          "duty_hours": 84.0,
+          "busy_hours": 9.4,
+          "uhu": 0.112,
+          "flag": false
+        },
+        {
+          "hour": "21",
+          "duty_hours": 84.0,
+          "busy_hours": 13.1,
+          "uhu": 0.156,
+          "flag": false
+        },
+        {
+          "hour": "22",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        },
+        {
+          "hour": "23",
+          "duty_hours": 0.0,
+          "busy_hours": 0.0,
+          "uhu": null,
+          "flag": false
+        }
+      ]
+    }
+  ],
+  "mutual_aid": [
+    {
+      "zone": "R1",
+      "name": "Rural east",
+      "incidents": 319,
+      "received": 9,
+      "received_pct": 2.8,
+      "given": 12,
+      "net": 3
+    },
+    {
+      "zone": "R2",
+      "name": "Rural central",
+      "incidents": 486,
+      "received": 6,
+      "received_pct": 1.2,
+      "given": 3,
+      "net": -3
+    },
+    {
+      "zone": "R3",
+      "name": "Rural south",
+      "incidents": 330,
+      "received": 10,
+      "received_pct": 3.0,
+      "given": 9,
+      "net": -1
+    },
+    {
+      "zone": "S1",
+      "name": "Suburban north",
+      "incidents": 575,
+      "received": 0,
+      "received_pct": 0.0,
+      "given": 2,
+      "net": 2
+    },
+    {
+      "zone": "S2",
+      "name": "Suburban south",
+      "incidents": 486,
+      "received": 3,
+      "received_pct": 0.6,
+      "given": 9,
+      "net": 6
+    },
+    {
+      "zone": "U1",
+      "name": "Urban core",
+      "incidents": 1061,
+      "received": 12,
+      "received_pct": 1.1,
+      "given": 0,
+      "net": -12
+    },
+    {
+      "zone": "U2",
+      "name": "Urban east",
+      "incidents": 813,
+      "received": 7,
+      "received_pct": 0.9,
+      "given": 0,
+      "net": -7
+    }
+  ],
+  "cancellations": {
+    "responses": 227,
+    "on_redispatched": 108,
+    "on_no_arrival": 119,
+    "before_arrival": 227,
+    "after_arrival": 0,
+    "busy_hours": 14.3,
+    "no_arrival_incidents": 113,
+    "redispatched_incidents": 108,
+    "reasons": [
+      {
+        "reason": "diverted to a higher priority call",
+        "n": 114
+      },
+      {
+        "reason": "patient left the scene",
+        "n": 45
+      },
+      {
+        "reason": "cancelled by caller",
+        "n": 33
+      },
+      {
+        "reason": "handled by law enforcement",
+        "n": 33
+      },
+      {
+        "reason": "(no reason)",
+        "n": 2
+      }
+    ]
+  },
+  "story": {
+    "zone": "R2",
+    "zone_name": "Rural central",
+    "density": "rural",
+    "priority": 1,
+    "date": "2026-02-17",
+    "n_before": 60,
+    "n_after": 57,
+    "median_before": 10.3,
+    "median_after": 17.6,
+    "p_before": 17.4,
+    "p_after": 25.7,
+    "rise": 7.3,
+    "within_before": 70.0,
+    "within_after": 22.8,
+    "others_p_before": 11.8,
+    "others_p_after": 11.0,
+    "next_zone": {
+      "zone": "R1",
+      "p_before": 14.9,
+      "p_after": 17.9,
+      "rise": 3.0
+    },
+    "move": {
+      "unit": "M7",
+      "date": "2026-02-16",
+      "from_station": "Station 6",
+      "from_zone": "R2",
+      "to_station": "Station 3",
+      "to_zone": "S1"
+    },
+    "text": "Priority 1 travel in zone R2 (Rural central, rural) rose from a p90 of 17.4 minutes before 2026-02-17 to 25.7 minutes from then on (60 and 57 incidents; median 10.3 to 17.6). Within the travel target: 70.0% then 22.8%. All other zones pooled went from 11.8 to 11. Of the other zones, R1 rose most, from 14.9 to 17.9. The units file shows unit M7 moving from Station 6 (zone R2) to Station 3 (zone S1) on 2026-02-16."
+  },
+  "trend": {
+    "zone": "R2",
+    "bin_days": 14,
+    "bins": [
+      {
+        "start": "2026-01-05",
+        "zone": {
+          "n": 15,
+          "median": 9.8,
+          "p": 20.1
+        },
+        "others": {
+          "n": 131,
+          "median": 5.7,
+          "p": 10.9
+        }
+      },
+      {
+        "start": "2026-01-19",
+        "zone": {
+          "n": 22,
+          "median": 10.2,
+          "p": 15.2
+        },
+        "others": {
+          "n": 126,
+          "median": 6.2,
+          "p": 12.1
+        }
+      },
+      {
+        "start": "2026-02-02",
+        "zone": {
+          "n": 23,
+          "median": 11.5,
+          "p": 18.9
+        },
+        "others": {
+          "n": 130,
+          "median": 5.9,
+          "p": 11.8
+        }
+      },
+      {
+        "start": "2026-02-16",
+        "zone": {
+          "n": 14,
+          "median": 22.6,
+          "p": 30.6
+        },
+        "others": {
+          "n": 131,
+          "median": 5.8,
+          "p": 11.0
+        }
+      },
+      {
+        "start": "2026-03-02",
+        "zone": {
+          "n": 19,
+          "median": 15.3,
+          "p": 24.8
+        },
+        "others": {
+          "n": 146,
+          "median": 5.7,
+          "p": 10.6
+        }
+      },
+      {
+        "start": "2026-03-16",
+        "zone": {
+          "n": 24,
+          "median": 16.1,
+          "p": 22.9
+        },
+        "others": {
+          "n": 151,
+          "median": 5.8,
+          "p": 10.9
+        }
+      }
+    ]
+  },
+  "zone_month": [
+    {
+      "zone": "R1",
+      "months": [
+        {
+          "month": "2026-01",
+          "n": 21,
+          "median": 10.6,
+          "p": 13.6
+        },
+        {
+          "month": "2026-02",
+          "n": 19,
+          "median": 8.4,
+          "p": 14.6
+        },
+        {
+          "month": "2026-03",
+          "n": 23,
+          "median": 10.9,
+          "p": 18.0
+        }
+      ]
+    },
+    {
+      "zone": "R2",
+      "months": [
+        {
+          "month": "2026-01",
+          "n": 36,
+          "median": 10.2,
+          "p": 16.6
+        },
+        {
+          "month": "2026-02",
+          "n": 38,
+          "median": 15.3,
+          "p": 25.0
+        },
+        {
+          "month": "2026-03",
+          "n": 43,
+          "median": 15.5,
+          "p": 24.6
+        }
+      ]
+    },
+    {
+      "zone": "R3",
+      "months": [
+        {
+          "month": "2026-01",
+          "n": 24,
+          "median": 9.7,
+          "p": 14.2
+        },
+        {
+          "month": "2026-02",
+          "n": 27,
+          "median": 9.1,
+          "p": 14.0
+        },
+        {
+          "month": "2026-03",
+          "n": 23,
+          "median": 9.9,
+          "p": 17.3
+        }
+      ]
+    },
+    {
+      "zone": "S1",
+      "months": [
+        {
+          "month": "2026-01",
+          "n": 40,
+          "median": 6.9,
+          "p": 12.1
+        },
+        {
+          "month": "2026-02",
+          "n": 46,
+          "median": 6.6,
+          "p": 12.2
+        },
+        {
+          "month": "2026-03",
+          "n": 55,
+          "median": 6.4,
+          "p": 11.4
+        }
+      ]
+    },
+    {
+      "zone": "S2",
+      "months": [
+        {
+          "month": "2026-01",
+          "n": 35,
+          "median": 6.5,
+          "p": 14.1
+        },
+        {
+          "month": "2026-02",
+          "n": 35,
+          "median": 6.7,
+          "p": 11.2
+        },
+        {
+          "month": "2026-03",
+          "n": 46,
+          "median": 6.6,
+          "p": 9.7
+        }
+      ]
+    },
+    {
+      "zone": "U1",
+      "months": [
+        {
+          "month": "2026-01",
+          "n": 68,
+          "median": 4.6,
+          "p": 7.5
+        },
+        {
+          "month": "2026-02",
+          "n": 76,
+          "median": 4.7,
+          "p": 8.2
+        },
+        {
+          "month": "2026-03",
+          "n": 82,
+          "median": 4.6,
+          "p": 7.8
+        }
+      ]
+    },
+    {
+      "zone": "U2",
+      "months": [
+        {
+          "month": "2026-01",
+          "n": 59,
+          "median": 5.3,
+          "p": 8.8
+        },
+        {
+          "month": "2026-02",
+          "n": 57,
+          "median": 4.6,
+          "p": 9.0
+        },
+        {
+          "month": "2026-03",
+          "n": 79,
+          "median": 4.4,
+          "p": 7.8
+        }
+      ]
+    }
+  ]
+}

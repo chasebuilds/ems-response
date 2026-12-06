@@ -1,0 +1,62 @@
+# ems-response policy. These are LOCAL POLICY EXAMPLES for a made-up EMS agency in
+# Synthetic County (fictional). The interval definitions are modeled on common NFPA 1710 /
+# 1221-style intervals, but no number below comes from a standard, and meeting these targets says
+# nothing about compliance with one. Edit them to match your own agency.
+
+[policy]
+name = "Example local response policy"
+# Priorities answered with lights and sirens. They are never pooled with the others.
+emergency_priorities = [1, 2]
+priorities = [1, 2, 3, 4]
+# The percentile reported for every interval, and the smallest group it is shown for.
+percentile = 90
+min_n = 10
+# Travel outside this range (minutes) is implausible (ER006).
+min_travel_minutes = 0.25
+max_travel_minutes = 60
+# A step that is earlier than the step before it by almost a day is read as a midnight
+# crossing (ER005) when adding one day leaves a gap of at most this many hours.
+midnight_fix_hours = 6
+# Unit hour utilization above this share of on-duty time is flagged.
+uhu_flag = 0.40
+# Story finder: the priority it watches, the smallest group on each side of the split date,
+# the smallest rise in median travel (minutes) worth reporting, and how many days from the
+# split a unit move may be to be named as the likely cause.
+story_priority = 1
+story_min_side = 20
+story_min_rise = 3
+story_link_days = 3
+# Days per bin on the trend chart.
+trend_bin_days = 14
+
+[densities]
+names = ["urban", "suburban", "rural"]
+
+# Targets in minutes. A number applies to every priority and density; a table can give one per
+# priority, and each of those can be a table by density.
+[targets]
+call_answer = 0.25
+
+[targets.call_processing]
+1 = 1.0
+2 = 1.0
+3 = 2.0
+4 = 2.0
+
+[targets.turnout]
+1 = 1.0
+2 = 1.0
+3 = 2.0
+4 = 2.0
+
+[targets.travel]
+1 = { urban = 6, suburban = 8, rural = 14 }
+2 = { urban = 8, suburban = 10, rural = 16 }
+3 = { urban = 15, suburban = 18, rural = 25 }
+4 = { urban = 20, suburban = 25, rural = 30 }
+
+[targets.total_response]
+1 = { urban = 9, suburban = 11, rural = 17 }
+2 = { urban = 11, suburban = 14, rural = 20 }
+3 = { urban = 20, suburban = 24, rural = 32 }
+4 = { urban = 28, suburban = 32, rural = 40 }
